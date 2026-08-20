@@ -1,0 +1,482 @@
+<title>CHAR CHAN 相模灘横断プラン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#E9EEEF; --surface:#FFFFFF; --surface2:#F3F7F8;
+  --sea:#D3E0E6; --land:#E6DFC9; --coast:#98A6A6;
+  --ink:#10222A; --muted:#5C6E75; --rule:#C7D3D7;
+  --accent:#A6156C; --accent-soft:#F6E4F0;
+  --tide:#0B6E6B; --tide-soft:#DDEEED;
+  --warn:#AF1428; --warn-soft:#F9E3E5;
+  --shadow:0 1px 2px rgba(16,34,42,.06), 0 8px 24px -14px rgba(16,34,42,.28);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+}
+:root[data-theme="dark"]{
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  font-size:16px; line-height:1.72; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.1rem,4vw,2.75rem) clamp(1rem,4vw,2rem) 5rem;
+  display:flex;flex-direction:column;gap:clamp(2rem,5vw,3.25rem)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--muted);line-height:1.4}
+
+/* masthead */
+.mast{display:flex;flex-direction:column;gap:1.1rem;
+  border-top:3px solid var(--ink);padding-top:1.1rem}
+.mast h1{margin:0;font-size:clamp(1.85rem,6.2vw,3rem);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.mast .sub{margin:0;color:var(--muted);font-size:.95rem}
+.boat{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.04em;
+  border:1px solid var(--rule);border-radius:2px;padding:.18rem .5rem;color:var(--muted);background:var(--surface)}
+.tag.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* instrument strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));
+  border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.cell{padding:.8rem .9rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cell:last-child{border-right:0}
+.cell .k{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.13em;font-size:.7rem;color:var(--muted)}
+.cell .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:1.32rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.cell .n{font-size:.76rem;color:var(--muted);line-height:1.4}
+.cell.alert .v{color:var(--warn)}
+
+section{display:flex;flex-direction:column;gap:1rem}
+h2{margin:0;font-size:clamp(1.28rem,3.6vw,1.7rem);line-height:1.3;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2 .no{font-family:"Barlow Condensed",sans-serif;color:var(--accent);margin-right:.5rem;font-weight:700}
+h3{margin:0;font-size:1.02rem;font-weight:700;line-height:1.45}
+p{margin:0;max-width:62ch}
+.lede{color:var(--muted);font-size:.97rem;max-width:62ch}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+strong{font-weight:700}
+mark{background:var(--accent-soft);color:var(--accent);padding:.05em .28em;border-radius:2px;font-weight:700}
+
+/* chart */
+figure{margin:0;border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden}
+.chart{display:block;width:100%;height:auto;background:var(--sea)}
+.chart .lbl{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.chart .lbl.key{fill:var(--accent);font-size:16px}
+.chart .lbl.tide{fill:var(--tide);font-size:14px}
+.chart .lbl.warn{fill:var(--warn);font-size:14px}
+.chart .lbl.land{fill:var(--muted);font-weight:500;stroke:var(--land)}
+.chart .lbl.muted{fill:var(--muted);font-weight:500;font-size:13px}
+figcaption{padding:.75rem .95rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);background:var(--surface2)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-bottom:.35rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:1.4rem;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+
+/* legs */
+.legs{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:3px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.leg{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.9rem;align-items:baseline;
+  padding:.85rem .95rem;border-bottom:1px solid var(--rule)}
+.leg:last-child{border-bottom:0;background:var(--surface2)}
+.leg .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;color:var(--accent);line-height:1}
+.leg .d{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.92rem;white-space:nowrap;color:var(--muted)}
+.leg .d b{color:var(--ink);font-weight:600}
+.leg .t{font-size:.94rem;line-height:1.55}
+.leg .t em{font-style:normal;color:var(--muted);display:block;font-size:.84rem}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.11em;font-size:.74rem;color:var(--muted);background:var(--surface2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{font-weight:700}
+
+/* zone cards */
+.zones{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.zone{border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.zone .hd{display:flex;align-items:baseline;gap:.55rem}
+.zone .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;color:var(--tide);line-height:1}
+.zone .rng{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+.zone p{font-size:.9rem;line-height:1.65}
+.zone .call{font-size:.86rem;background:var(--tide-soft);border-left:3px solid var(--tide);
+  padding:.55rem .7rem;border-radius:0 2px 2px 0;line-height:1.6}
+
+/* callouts */
+.note{border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--surface);
+  padding:.9rem 1rem;border-radius:0 3px 3px 0;font-size:.92rem;line-height:1.65;box-shadow:var(--shadow)}
+.note.danger{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.danger b{color:var(--warn)}
+.note .eyebrow{margin-bottom:.25rem;display:block}
+
+/* checklist */
+ul.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+ul.ck li{display:grid;grid-template-columns:1.1rem 1fr;gap:.65rem;font-size:.93rem;line-height:1.62}
+ul.ck li::before{content:"";width:1.05rem;height:1.05rem;margin-top:.34rem;
+  border:1.5px solid var(--muted);border-radius:2px}
+ul.ck li.crit::before{border-color:var(--warn);background:var(--warn-soft)}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;border-left:2px solid var(--rule);margin-left:.35rem}
+.tl .row{display:grid;grid-template-columns:5.1rem 1fr;gap:.9rem;padding:.55rem 0 .55rem 1rem;position:relative}
+.tl .row::before{content:"";position:absolute;left:-5px;top:1.05rem;width:8px;height:8px;
+  border-radius:50%;background:var(--rule)}
+.tl .row.key::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tl .row.crit::before{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.tl .t{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.88rem;font-weight:600;color:var(--muted);padding-top:.1rem}
+.tl .row.key .t,.tl .row.crit .t{color:var(--ink)}
+.tl .b{font-size:.93rem;line-height:1.6}
+.tl .b em{font-style:normal;display:block;color:var(--muted);font-size:.83rem}
+
+/* finish inset */
+.hook{display:grid;gap:1rem;grid-template-columns:minmax(0,15rem) 1fr;align-items:center}
+@media (max-width:34rem){.hook{grid-template-columns:1fr}}
+.hooksvg{width:100%;height:auto;background:var(--sea);border:1px solid var(--rule);border-radius:3px}
+.hooksvg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;fill:var(--ink)}
+.hooksvg text.a{fill:var(--accent)}
+.hooksvg text.w{fill:var(--warn)}
+
+footer{border-top:1px solid var(--rule);padding-top:1.1rem;color:var(--muted);font-size:.82rem;
+  display:flex;flex-direction:column;gap:.5rem}
+footer a{color:var(--accent)}
+a:focus-visible,li:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .mast,.strip,section{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
+  section:nth-of-type(1){animation-delay:.05s} section:nth-of-type(2){animation-delay:.08s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Trans-Sagami Yacht Race 2026 — 2026.08.23 SUN</p>
+  <h1>CHAR CHAN<br>相模灘横断プラン</h1>
+  <p class="sub">下田沖 → 相模網代埼沖灯浮標（右舷に見て通過）→ 小網代湾口</p>
+  <div class="boat">
+    <span class="tag">SAIL 6919</span>
+    <span class="tag">MAT 1070</span>
+    <span class="tag">リビエラ逗子マリーナ</span>
+    <span class="tag hot">IRC-B ／ TCC 1.063 ＝ グループ最高レート</span>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="cell"><div class="k">実走距離</div><div class="v">45.6<span style="font-size:.68em"> NM</span></div><div class="n">直線44.5Mは陸を横断</div></div>
+  <div class="cell"><div class="k">横断レグ</div><div class="v">045°</div><div class="n">41.9M・レースの9割</div></div>
+  <div class="cell"><div class="k">スタート</div><div class="v">10:00</div><div class="n">予告 09:55</div></div>
+  <div class="cell"><div class="k">日没</div><div class="v">18:22</div><div class="n">薄明終 18:49</div></div>
+  <div class="cell alert"><div class="k">完走最低平均</div><div class="v">3.26<span style="font-size:.68em"> kt</span></div><div class="n">TL 24:00</div></div>
+</div>
+
+<section>
+  <p class="eyebrow">コース</p>
+  <h2>直線は引けない。実走は「東へ3.1M、そこから045°で41.9M」</h2>
+  <p class="lede">SI の直線コース 44.5M／047°T は<strong>須崎半島を横断してしまう</strong>ため使えません。実際は爪木崎をかわす短い東向きレグと、相模灘を斜めに切る長いレグ、そして灯浮標での右フックの3本です。</p>
+
+  <figure>
+    <svg viewBox="0 0 708 828" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chartTitle chartDesc" class="chart">
+<title id="chartTitle">相模灘 コース図</title><desc id="chartDesc">下田沖のスタートから東へ3.1マイル爪木崎をかわし、045度で41.9マイル相模灘を横断、相模網代埼沖灯浮標を右舷に見て通過して小網代湾口にフィニッシュする実走コース。直線ランバムラインは須崎半島を横断するため使えない。伊豆大島の北東側は南西風のときの風の影。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--tide)"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--accent)"/></marker>
+<linearGradient id="leeg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--warn)" stop-opacity=".26"/><stop offset="1" stop-color="var(--warn)" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="708" height="828" fill="var(--sea)"/>
+<g stroke="var(--rule)" stroke-width="1" opacity=".5"><line x1="0" y1="738.0" x2="708" y2="738.0"/><line x1="0" y1="558.0" x2="708" y2="558.0"/><line x1="0" y1="378.0" x2="708" y2="378.0"/><line x1="0" y1="198.0" x2="708" y2="198.0"/><line x1="0" y1="18.0" x2="708" y2="18.0"/><line x1="59.0" y1="0" x2="59.0" y2="828"/><line x1="206.6" y1="0" x2="206.6" y2="828"/><line x1="354.1" y1="0" x2="354.1" y2="828"/><line x1="501.6" y1="0" x2="501.6" y2="828"/><line x1="649.2" y1="0" x2="649.2" y2="828"/></g>
+<polygon points="0.0,724.5 18.4,733.5 42.8,721.8 67.9,702.0 81.1,688.5 91.5,681.3 100.3,675.0 110.7,680.4 125.4,674.1 119.5,660.6 101.8,657.0 104.8,648.0 123.9,628.2 163.8,580.5 174.1,531.0 194.7,468.0 208.0,424.8 199.2,403.2 194.7,369.0 187.4,327.6 184.4,291.6 203.6,268.2 244.9,246.6 237.5,232.2 244.9,201.6 249.3,166.5 317.2,126.0 372.5,103.5 427.9,88.2 473.6,99.0 490.6,109.8 516.4,106.2 540.0,121.5 559.2,136.8 571.0,162.0 573.9,187.2 579.8,199.8 578.3,219.6 584.2,231.3 579.8,238.5 584.2,244.8 587.2,255.6 604.9,259.2 638.8,252.0 708.2,252.0 708.2,0.0 0.0,0.0" fill="var(--land)" stroke="var(--coast)" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="415.3,506.2 421.5,506.8 427.5,509.7 432.8,514.9 437.3,522.0 440.7,530.4 443.2,539.3 445.1,547.6 447.0,554.8 449.3,560.5 452.5,565.1 456.9,569.1 462.3,573.3 468.2,578.5 473.9,585.2 478.6,593.5 481.7,603.0 482.6,613.1 481.5,623.1 478.5,632.2 474.1,640.2 469.1,646.8 463.8,652.4 458.7,657.3 453.9,661.8 449.3,666.1 444.7,670.2 440.1,673.7 435.3,676.5 430.3,678.3 425.2,679.1 420.2,679.0 415.3,678.7 410.4,678.5 405.4,678.9 400.0,680.0 394.0,681.4 387.4,682.6 380.4,682.7 373.4,680.9 367.0,676.7 361.8,669.9 358.5,660.9 357.2,650.4 357.8,639.3 360.0,628.6 363.0,618.9 366.1,610.4 368.6,603.0 370.1,596.2 370.5,589.4 370.2,582.1 369.6,574.1 369.3,565.5 369.8,556.6 371.3,547.9 373.9,539.8 377.5,532.8 381.9,526.7 386.8,521.6 392.0,517.1 397.5,513.2 403.2,509.9 409.1,507.4 415.3,506.2" fill="var(--land)" stroke="var(--coast)" stroke-width="1.5"/>
+<circle cx="261.9" cy="340.5" r="4" fill="var(--land)" stroke="var(--coast)" stroke-width="1.2"/>
+<circle cx="102.0" cy="765.0" r="4" fill="var(--land)" stroke="var(--coast)" stroke-width="1.2"/>
+<polygon points="415.3,603.0 640.3,213.3 805.0,378.0" fill="url(#leeg)"/>
+<line x1="206.6" y1="630.0" x2="259.6" y2="577.0" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)" opacity=".85"/>
+<line x1="309.8" y1="531.0" x2="362.9" y2="478.0" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)" opacity=".85"/>
+<line x1="413.1" y1="423.0" x2="466.1" y2="370.0" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)" opacity=".85"/>
+<line x1="309.8" y1="684.0" x2="362.9" y2="631.0" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)" opacity=".85"/>
+<line x1="427.9" y1="576.0" x2="480.9" y2="523.0" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)" opacity=".85"/>
+<line x1="545.9" y1="378.0" x2="545.9" y2="279.0" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" marker-start="url(#ar)" marker-end="url(#ar)" opacity=".8"/>
+<line x1="87.3" y1="682.5" x2="575.4" y2="228.0" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+<polyline points="87.3,682.5 132.8,673.5 522.3,281.1 575.4,228.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar2)"/>
+<circle cx="87.3" cy="682.5" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="132.8" cy="673.5" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="522.3" cy="281.1" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="575.4" cy="228.0" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="582.8" cy="234.0" r="4" fill="var(--accent)"/>
+<text x="77.3" y="672.5" class="lbl key" text-anchor="end">START</text>
+<text x="136.8" y="664.5" class="lbl" text-anchor="start">爪木崎</text>
+<text x="518.3" y="303.1" class="lbl warn" text-anchor="end">残航5M 通報</text>
+<text x="566.4" y="219.0" class="lbl key" text-anchor="end">灯浮標</text>
+<text x="592.8" y="248.0" class="lbl key" text-anchor="start">FINISH</text>
+<text x="415.3" y="607.0" class="lbl land" text-anchor="middle">伊豆大島</text>
+<text x="479.5" y="486.0" class="lbl warn" text-anchor="middle">南西風の風の影</text>
+<text x="247.1" y="531.0" class="lbl tide" text-anchor="end">黒潮分枝流 →NE</text>
+<text x="534.1" y="334.8" class="lbl tide" text-anchor="end">三浦西岸</text>
+<text x="95.9" y="468.0" class="lbl land" text-anchor="middle">伊豆半島</text>
+<text x="354.1" y="153.0" class="lbl land" text-anchor="middle">相模湾</text>
+<text x="110.0" y="769.0" class="lbl land" text-anchor="start">神子元島</text>
+<text x="228.7" y="787.5" class="lbl muted" text-anchor="start">直線44.5Mは須崎半島を横断＝使用不可</text>
+<g transform="translate(42,52)" opacity=".75"><path d="M0,-26 L7,10 L0,3 L-7,10 z" fill="var(--muted)"/><text x="0" y="28" text-anchor="middle" class="lbl muted" style="font-size:13px">N</text></g>
+<g opacity=".8"><line x1="518.2" y1="786.0" x2="668.2" y2="786.0" stroke="var(--muted)" stroke-width="3"/><line x1="518.2" y1="780.0" x2="518.2" y2="792.0" stroke="var(--muted)" stroke-width="3"/><line x1="668.2" y1="780.0" x2="668.2" y2="792.0" stroke="var(--muted)" stroke-width="3"/><text x="593.2" y="774.0" text-anchor="middle" class="lbl muted" style="font-size:13px">10 NM</text></g>
+</svg>
+    <figcaption>
+      <div class="legend">
+        <span><i class="sw" style="border-color:var(--accent)"></i>実走コース</span>
+        <span><i class="sw" style="border-color:var(--muted);border-top-style:dotted"></i>直線（使用不可）</span>
+        <span><i class="sw" style="border-color:var(--tide)"></i>黒潮分枝流／沿岸流</span>
+        <span><i class="sw" style="border-color:var(--warn)"></i>大島の風の影（SW風時）</span>
+      </div>
+      座標は SI 付属図からの読み取り概算。プロッタ投入前に海図で必ず確認すること。
+    </figcaption>
+  </figure>
+
+  <div class="legs">
+    <div class="leg"><span class="z">A</span><span class="t">スタート → 爪木崎沖<em>半島をかわす。距離は短いが潮の影響が最大</em></span><span class="d"><b>3.1</b> NM ／ <b>079</b>°T</span></div>
+    <div class="leg"><span class="z">B</span><span class="t">爪木崎沖 → 相模網代埼沖灯浮標<em>相模灘横断。黒潮分枝流（北東流）の芯を探す</em></span><span class="d"><b>41.9</b> NM ／ <b>045</b>°T</span></div>
+    <div class="leg"><span class="z">C</span><span class="t">灯浮標 → フィニッシュ<em>右フック。ブイの北西側を通ってから流す</em></span><span class="d"><b>0.6</b> NM ／ <b>129</b>°T</span></div>
+    <div class="leg"><span class="z">Σ</span><span class="t">合計（実走）</span><span class="d"><b>45.6</b> NM</span></div>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>平均 SOG</th><th class="num">所要</th><th class="num">フィニッシュ</th><th>状況</th></tr></thead>
+      <tbody>
+        <tr><td class="num">8.0 kt</td><td class="num">5h42m</td><td class="num">15:42</td><td>プレーニング展開</td></tr>
+        <tr><td class="num">6.0 kt</td><td class="num">7h36m</td><td class="num">17:36</td><td>明るいうちにフィニッシュ</td></tr>
+        <tr class="hi"><td class="num">5.5 kt</td><td class="num">8h18m</td><td class="num">18:18</td><td>日没ぎりぎり — ここが分岐点</td></tr>
+        <tr><td class="num">5.0 kt</td><td class="num">9h07m</td><td class="num">19:07</td><td>ナイトフィニッシュ確定</td></tr>
+        <tr><td class="num">4.0 kt</td><td class="num">11h24m</td><td class="num">21:24</td><td>—</td></tr>
+        <tr><td class="num">3.26 kt</td><td class="num">14h00m</td><td class="num">24:00</td><td>タイムリミット</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">月齢は約10.3（中潮・輝面約78%）。月は夕方から出ていて深夜2時頃まで明るく、<strong>夜間フィニッシュの視認条件は良好</strong>。ただし<strong>日没後は RRS 第2章に代えて IRPCAS が適用</strong>（SI 1-5a）— レース艇同士でもポート／スターボードは主張できません。航海灯点灯を忘れずに。</p>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">潮流プレイブック — 本レースの本体</p>
+  <h2>ひとつのルールで通さない。相模灘には性格の違う流れが3つある</h2>
+  <div class="zones">
+    <div class="zone">
+      <div class="hd"><span class="z">A</span><h3>下田沖の潮汐流</h3></div>
+      <div class="rng">〜10M ／ 岬先で 1〜3 kt</div>
+      <p>伊豆半島南東岸に沿って北東⇄南西に半日周期で反転。爪木崎・神子元島で加速し潮波が立つ。<strong>3M のレグでも 1.5kt の逆潮なら 30 分以上落とす。</strong></p>
+      <div class="call"><b>順潮（NE）</b>なら沖へ出て流れに乗る。<b>逆潮（SW）</b>なら須崎半島南岸（赤崎〜恵比須島）で反流・弱流帯を拾う。ただし対地速度が沖の艇より 0.5kt 劣り始めたら即沖へ。</div>
+    </div>
+    <div class="zone">
+      <div class="hd"><span class="z">B</span><h3>黒潮分枝流</h3></div>
+      <div class="rng">10〜38M ／ 1〜3 kt（強い年は 2〜5 kt）</div>
+      <p>大島西水道を北東へ抜ける流れ。<strong>コース針路 045° とほぼ同方向＝レース最大の得点源。</strong>芯は概してランバムラインより南東（大島寄り）にある。</p>
+      <div class="call"><b>SOG − STW ≧ +1.0kt</b> なら芯にいる。<b>+0.2kt 以下が30分</b>続いたら芯を外している ＝ 5〜10° 南へ振って探し直す。</div>
+    </div>
+    <div class="zone">
+      <div class="hd"><span class="z">C</span><h3>三浦西岸の環流</h3></div>
+      <div class="rng">残り8M ／ 0.5〜1.5 kt</div>
+      <p>相模湾は<strong>上げ潮＝反時計回り（西岸は北向き＝順潮）／下げ潮＝時計回り（西岸は南向き＝逆潮）</strong>。最強は湾東側で約1kt。</p>
+      <div class="call">下げ潮＝南へ流される。灯浮標は<b>右舷に見て通過＝北西側を通る</b>のに、落ちるとブイの下に入り上り直し。<b>残り8Mで1M高め（北寄り）に狙う。</b></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="eyebrow">重要</span>
+    <b>区間 A と C は潮汐位相が逆に働く。</b>湾の反時計回り循環では西岸＝南下・東岸＝北上なので、両方を順に取ることはできません。どちらを取りに行くかを事前に決めるのが当日の第一の意思決定です。距離配分から言えば優先度は <b>B ≫ C &gt; A</b>。
+  </div>
+
+  <div class="note danger">
+    <span class="eyebrow">潮は予報ではなく実測する</span>
+    <b>① スタート前ドリフトテスト（09:20〜09:35）</b> — セールダウン・中立で3分漂流し、GPS の COG/SOG をそのまま読む。それがその場の流向・流速。紙に書いて全員で共有。<br>
+    <b>② レース中30分ごと</b> — GPS の COG/SOG と コンパス針路/対水速度のベクトル差を記録。芯にいるかが数字で見える。<br>
+    <b>③ 前日の回航が最高の偵察</b> — 逗子マリーナ→下田はコースの逆走そのもの。同じログを取れば「昨日の実測マップ」を持ってスタートできる。<mark>他艇に対する明確なアドバンテージ。必ずやること。</mark>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">レーン選択</p>
+  <h2>潮を取りに南へ寄ると、大島の風の影に入る</h2>
+  <p class="lede">伊豆大島（三原山 758m）の風下は、南〜南西の風では<strong>北東側＝まさにコース上</strong>に伸びます。一方で伊豆半島側に北上しすぎると天城の風下＋遠回り。「潮を取りに行って風を失う」が最悪の負けパターンです。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>当日の風向</th><th>大島の風の影</th><th>推奨レーン</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td><b>南西 SW</b></td><td>北東へ＝コース上</td><td>ランバムライン上〜<b>やや北 0〜3M</b></td><td>大島と伊豆、2つの影の間の谷。潮は多少譲る</td></tr>
+        <tr><td><b>南 S</b></td><td>北〜北北東</td><td>ランバムライン上<br>潮が 1.5kt 超なら南へ 1〜2M</td><td>バランス型。実測次第で南寄せの価値大</td></tr>
+        <tr><td><b>南東 SE</b></td><td>北西＝コース外</td><td><b>積極的に南（右）へ 3〜5M</b></td><td>風の影リスクなし。潮のリターンだけ取れる</td></tr>
+        <tr><td><b>東〜北東 E/NE</b></td><td>コース外</td><td>潮をリーバウに使える側のタックを長く</td><td>上りなので潮の当て方が最大効率</td></tr>
+        <tr><td><b>南西 16kt超</b></td><td>影は縮む</td><td>ランバムライン〜やや南</td><td>プレーニング領域。順潮なら海面もフラット</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">45M のリーチ／ランでは、シフト取りより<strong>「圧のある帯」と「潮の芯」に居続けること</strong>がはるかに大きい。無駄なジャイブ／セールチェンジは1回3〜5分の損失です。</p>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">フィニッシュ</p>
+  <h2>最後の1マイルは右フック。ブイの下に入ったら終わり</h2>
+  <div class="hook">
+    <svg class="hooksvg" viewBox="0 0 260 200" role="img" aria-label="灯浮標を右舷に見て通過し、右へ約84度回頭して129度でフィニッシュへ向かう図">
+      <path d="M30,180 C70,150 95,120 118,86" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M118,86 C132,66 152,66 170,80 L198,116" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M192,110 L200,119 L189,121 z" fill="var(--accent)"/>
+      <g transform="translate(146,78)">
+        <rect x="-5" y="-16" width="10" height="32" rx="1.5" fill="#fff" stroke="var(--coast)" stroke-width="1"/>
+        <rect x="-5" y="-16" width="10" height="10" fill="#C8102E"/><rect x="-5" y="4" width="10" height="10" fill="#C8102E"/>
+      </g>
+      <path d="M170,152 l0,-18 M170,152 l-5,-6 M170,152 l5,-6" stroke="var(--warn)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <text class="w" x="178" y="156">下げ潮＝南流</text>
+      <text class="a" x="146" y="52" text-anchor="middle">灯浮標</text>
+      <text x="146" y="40" text-anchor="middle" style="font-size:10px;fill:var(--muted)">右舷に見て通過</text>
+      <text class="a" x="204" y="134">FINISH</text>
+      <text x="24" y="168" style="font-size:10px;fill:var(--muted)">045°</text>
+      <text x="176" y="100" style="font-size:10px;fill:var(--muted)">129°</text>
+    </svg>
+    <div style="display:flex;flex-direction:column;gap:.7rem">
+      <p>南西から上がってきて、<strong>灯浮標の北西側を通り、右へ約84°回頭して 0.6M を 129° で流す</strong>のが正解。ブイの南東側（内側）をショートカットすると「右舷に見て通過」になりません。</p>
+      <p class="lede">下げ潮なら三浦西岸は南流。落ちるとブイの下に入り、上り直しで20分失います。<strong>WP3（残航5M）到達時に COG と ブイ方位を比べ、右（南）にズレていればその分高く狙い直す。</strong></p>
+      <p class="lede">南寄りの風なら<strong>ブイでスピンダウン → ジブでリーチング</strong>。手順と担当を出港前に決めておくこと。夕方は岸寄りから先に無風になるので、最後の5Mは岸に寄せない（定置網もある）。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">勝ち筋</p>
+  <h2>TCC 1.063 ＝ IRC-B 全員にタイムを与える側</h2>
+  <p class="lede">補正で勝つために必要な「実走でのリード」。Time on Time、相手の所要時間ベース。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>相手</th><th>艇種</th><th class="num">TCC</th><th class="num">相手8h</th><th class="num">10h</th><th class="num">12h</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>Constellation</td><td>IMX 40</td><td class="num">1.062</td><td class="num">0.5分</td><td class="num">0.6分</td><td class="num">0.7分</td></tr>
+        <tr><td>MORNING STAR / ASUNARO</td><td>First 40.7 / JV 35</td><td class="num">1.059</td><td class="num">1.8分</td><td class="num">2.3分</td><td class="num">2.7分</td></tr>
+        <tr><td>Laetitia Deux</td><td>First 40.7</td><td class="num">1.055</td><td class="num">3.6分</td><td class="num">4.5分</td><td class="num">5.4分</td></tr>
+        <tr><td>ZEPHYR</td><td>X 35</td><td class="num">1.047</td><td class="num">7.2分</td><td class="num">9.0分</td><td class="num">10.8分</td></tr>
+        <tr><td>TIBURON / PROPAGANDA</td><td>Salona 37 / A 35</td><td class="num">1.042</td><td class="num">9.5分</td><td class="num">11.9分</td><td class="num">14.2分</td></tr>
+        <tr><td>IDEAL</td><td>MAT 1010</td><td class="num">1.025</td><td class="num">17.2分</td><td class="num">21.4分</td><td class="num">25.7分</td></tr>
+        <tr><td>Speedster II</td><td>J88</td><td class="num">1.021</td><td class="num">19.0分</td><td class="num">23.7分</td><td class="num">28.4分</td></tr>
+        <tr><td>DANCE 7</td><td>Yamaha 30SN</td><td class="num">0.994</td><td class="num">31.2分</td><td class="num">38.9分</td><td class="num">46.7分</td></tr>
+        <tr><td>PASTIME2 / Miss Emica</td><td>Aiolos 26 / Dehler 36</td><td class="num">0.946–0.952</td><td class="num">50–53分</td><td class="num">63–66分</td><td class="num">75–79分</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="zones">
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--accent)">1</span><h3>Constellation は事実上スクラッチ</h3></div>
+      <p>IMX 40・TCC 1.062、差はわずか 0.5分。同じリビエラ逗子マリーナ所属。<strong>目視と AIS で常時位置を把握し、離されない／被せられないことが最優先ターゲット。</strong></p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--accent)">2</span><h3>低レートを叩くには「止まらないこと」</h3></div>
+      <p>PASTIME2 / Miss Emica に対しては8時間レースで50分以上のリードが要る。これは速く走ることでは作れず、<strong>風が途切れないレーンを選び続けること</strong>でしか作れない。<mark>多少遠回りでも圧のあるレーンを優先。</mark></p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">3</span><h3>ペナルティは即死</h3></div>
+      <p>OCS の代替タイムペナルティーは<strong>所要時間の5%＝9時間レースで約27分</strong>。上表の Zipang（1.028）までの全員へのリードが一瞬で消える。<strong>スタートは100%安全側に。</strong></p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">標準ペナルティー — ここで負けない</p>
+  <h2>審問なしで所要時間に加算される4項目</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>SI</th><th>内容</th><th class="num">加算</th><th>対策</th></tr></thead>
+      <tbody>
+        <tr><td class="num">15-1</td><td>09:50 までに L 旗掲揚の運営艇<b>船尾付近を通過</b>し海上確認</td><td class="num">+1分</td><td>09:40 に済ませる。通過を全員で確認</td></tr>
+        <tr class="hi"><td class="num">15-3</td><td>灯浮標まで<b>残航約5M</b>でシーボニアレース本部へ電話<br><span class="mono">046-882-1286</span></td><td class="num">+3分</td><td>WP3 <span class="mono">35°06.5'N 139°31.7'E</span>／マークから5.5Mで距離アラーム。担当者を指名</td></tr>
+        <tr><td class="num">1-5j</td><td>防水対策した電話2台＋充電器/予備バッテリー</td><td class="num">+1分</td><td>前夜に満充電＋防水ケース＋モバイルバッテリー2個</td></tr>
+        <tr><td class="num">11-2a</td><td><b>OCS に代わるタイムペナルティー</b></td><td class="num">所要の5%</td><td>9時間なら約27分。ラインの2〜3艇身と交換しない</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note danger">
+    <span class="eyebrow">忘れると一番痛い</span>
+    <b>残航5マイルの電話連絡（+3分）</b>は、Laetitia Deux・ZEPHYR に対するリードより大きい。プロッタに WP3 を入れ、距離アラームをかけ、<b>担当者の名前を決めてカードに書く。</b>かけたら時刻をログに残すこと。
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">当日タイムライン — 8月23日（日）</p>
+  <h2>意思決定のチェックポイント</h2>
+  <div class="tl">
+    <div class="row"><span class="t">07:00</span><span class="b">web ブリーフィング（zoom・任意）<em>SI 変更は 07:50 までに通告 — Facebook「Riviera Yacht Race」／LINE オープンチャット</em></span></div>
+    <div class="row"><span class="t">〜08:15</span><span class="b">乗員登録の変更期限<em>yachtrace@riviera.co.jp へメール送信のみ</em></span></div>
+    <div class="row"><span class="t">〜09:20</span><span class="b">今日の潮の向きを決定。区間 A 優先か C 優先か<em>潮汐表＋海保潮流＋前日の回航ログ</em></span></div>
+    <div class="row key"><span class="t">09:20-35</span><span class="b"><b>ドリフトテスト</b>。実測値を全員で共有<em>COG ______° ／ SOG ______ kt ／ 順潮・逆潮</em></span></div>
+    <div class="row crit"><span class="t">09:40</span><span class="b"><b>海上確認</b>（L 旗運営艇の船尾付近を通過）<em>09:50 必達。VHF 72ch ワッチ開始</em></span></div>
+    <div class="row key"><span class="t">10:00</span><span class="b"><b>スタート</b> — 安全側・クリアエア・フルスピード<em>南寄りの風なら風上端＝運営艇（南）側が有利。ライン後方2〜3艇身でフルスピードを狙う</em></span></div>
+    <div class="row key"><span class="t">爪木崎</span><span class="b">かわした瞬間に 045° へ変針＋セールチェンジ<em>TWA が 34° 深くなる。回頭後のセールを事前に決めておく</em></span></div>
+    <div class="row"><span class="t">30分毎</span><span class="b">set &amp; drift 記録<em>SOG − STW が +1kt 未満なら芯を外している</em></span></div>
+    <div class="row"><span class="t">残り20M</span><span class="b">完走ペース確認<em>平均 3.26kt を切っていないか</em></span></div>
+    <div class="row crit"><span class="t">残り5M</span><span class="b"><b>シーボニアレース本部へ電話 046-882-1286</b><em>WP3 35°06.5'N 139°31.7'E ／ かけた時刻をログへ</em></span></div>
+    <div class="row key"><span class="t">残り8-5M</span><span class="b">三浦西岸の潮向きを再確認<em>逆潮なら 1M 高めに狙い直す。COG とブイ方位を比較</em></span></div>
+    <div class="row"><span class="t">18:22</span><span class="b">日没 → 航海灯点灯・IRPCAS 適用<em>レース艇同士でもポート／スターボードは主張できない</em></span></div>
+    <div class="row key"><span class="t">灯浮標</span><span class="b"><b>右舷に見て通過</b>（北西側）→ スピンダウン → 129° で 0.6M<em>夜間は運営艇＝上下2連の赤色灯、マーク＝白色点滅灯。セールナンバーを照らし艇名を声で伝える</em></span></div>
+    <div class="row"><span class="t">24:00</span><span class="b">タイムリミット<em>リタイア時は責任者本人が直ちにレース本部へ（伝言不可）</em></span></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">出港前チェック</p>
+  <h2>装備と役割</h2>
+  <ul class="ck">
+    <li class="crit">防水対策した<b>電話2台</b>＋充電器／予備バッテリー（満充電）— 不備は +1分</li>
+    <li class="crit">プロッタに WP1〜WP3・MARK・FINISH 投入／<b>マークから 5.5M の距離アラーム設定</b></li>
+    <li class="crit">セールナンバーを照らせる強力ライト（夜間フィニッシュ用・SI 10-3）</li>
+    <li>OSR モノハル カテゴリー3 一式／レーティング証書・保険証書・乗員登録リストの控え</li>
+    <li>AIS（推奨だが実質必須）／VHF <b>72ch</b> 受信確認／航海灯・デッキライト</li>
+    <li>下田・三崎の<b>潮汐表を紙で</b>（上げ／下げの判断に直結）</li>
+    <li>飲料水・経口補水液・行動食を8〜12時間分／日焼け対策／ヘッドランプ全員分</li>
+    <li>ブローチ／ラウンドダウンのリカバリー手順を全員で確認</li>
+  </ul>
+  <div class="note">
+    <span class="eyebrow">役割は名前で決める</span>
+    ナビ／<b>30分ごとの潮ログ</b>・<b>5M通報の電話</b>・VHF 72ch ワッチ・AIS と見張り（本船／漁船／定置網）・水分と食料の配給（1時間ごとに全員へ声かけ）・バウ／ピット。8〜12時間の炎天下です。<b>watch を組んで交代で休ませること</b>。オートパイロットは使用可（ナビ連動は不可・SI 1-5e）。
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">まとめ</p>
+  <h2>爪木崎まで潮で落とさず、横断は圧のあるレーンで芯に居続け、最後は必ず高めから入る</h2>
+  <p>CHAR CHAN は IRC-B 最高レートで<strong>全員にタイムを与える側</strong>。補正で勝つ唯一の方法は<mark>一度も止まらないこと</mark>です。潮の芯と風の圧、その2つだけを追ってください。スタートは絶対に安全側に。</p>
+</section>
+
+<footer>
+  <p><b>当日データは各自で取得すること。</b>海上保安庁 潮流推算／第三管区 相模湾気象海象情報／海しる／JAMSTEC 黒潮親潮ウォッチ／気象庁 潮位表・海流。<br>
+  参考：2017年8月からの黒潮大蛇行は2025年4月に終息。2026年8月は非大蛇行流路で、東海沖の黒潮軸は北緯32度付近とされます。<b>「例年通り2〜5ktの追い潮がある」と決め打ちせず、必ず実データと実測で確認を。</b></p>
+  <p>根拠資料：NOR／SI／標準ペナルティーリスト／エントリーリスト（いずれも 2026-08-14 版）。大会公式 <a href="https://www.riviera.co.jp/service/marina/event/transsagami/">riviera.co.jp</a>／通告 Facebook「Riviera Yacht Race」／VHF 72ch。座標はすべて SI 付属図からの読み取り概算です。</p>
+</footer>
+
+</div>

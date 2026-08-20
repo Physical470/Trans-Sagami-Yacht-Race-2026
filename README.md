@@ -14,6 +14,7 @@
 | [docs/race-strategy.md](docs/race-strategy.md) | **本編**。コース分析／補正時間ターゲット／潮流戦略／風向別プラン／ペナルティ対策 |
 | [docs/raceday-checklist.md](docs/raceday-checklist.md) | 当日カード。タイムライン・装備・役割分担・判断の原則（印刷してコクピットへ） |
 | [nav/transsagami2026.gpx](nav/transsagami2026.gpx) | プロッタ投入用ウェイポイント／ルート（**概算値・海図で要確認**） |
+| [docs/playbook.html](docs/playbook.html) | 艇上で読むワンページ版（コース図つき）。公開URL: https://claude.ai/code/artifact/aa87071f-7b61-4b62-84f9-94cf2d405ba8 |
 
 ## 要点 3 つ
 
