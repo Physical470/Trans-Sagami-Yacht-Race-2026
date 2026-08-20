@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Trans-Sagami 2026 / CHAR CHAN"
+     xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Trans-Sagami Yacht Race 2026 - CHAR CHAN</name>
+    <desc>SI付属図からの読み取りによる概算値。プロッタ投入前に必ず海図で確認すること。</desc>
+    <time>2026-08-20T00:00:00Z</time>
+  </metadata>
+
+  <wpt lat="34.66167" lon="138.93833">
+    <name>START</name>
+    <desc>スタートエリア（下田港南方沖）。運営艇=スターボード端(南)、黄色円筒ブイ=ポート端(北)。予告09:55/スタート10:00</desc>
+    <sym>Flag</sym>
+  </wpt>
+
+  <wpt lat="34.67167" lon="139.00000">
+    <name>WP1-TSUMEKI</name>
+    <desc>爪木崎沖 約0.4M。須崎半島をかわす変針点。ここで045Tへ。潮波に注意、余裕を見るなら1M沖。</desc>
+    <sym>Waypoint</sym>
+  </wpt>
+
+  <wpt lat="34.91917" lon="139.29944">
+    <name>WP2-MID</name>
+    <desc>相模灘中央（爪木崎沖-灯浮標の中間）。伊豆大島北端の約11M北。黒潮分枝流の芯を探すエリア。</desc>
+    <sym>Waypoint</sym>
+  </wpt>
+
+  <wpt lat="35.10767" lon="139.52800">
+    <name>WP3-CALL5M</name>
+    <desc>★SI 15-3 残航5マイル通報点★ シーボニアレース本部 046-882-1286 へ電話。未実施は+3分ペナルティ。</desc>
+    <sym>Danger</sym>
+  </wpt>
+
+  <wpt lat="35.16667" lon="139.60000">
+    <name>MARK-AJIRO</name>
+    <desc>相模網代埼沖灯浮標（小網代沖 赤白ブイ）。右舷に見て通過＝北西側を通ること。諸磯埼灯台のNNW約1.9km。位置は概算・要確認。</desc>
+    <sym>Buoy</sym>
+  </wpt>
+
+  <wpt lat="35.16000" lon="139.61000">
+    <name>FINISH</name>
+    <desc>小網代湾口フィニッシュ。運営艇(ブルー旗/夜間は上下2連赤色灯)とマーク(夜間は白色点滅灯)の間。</desc>
+    <sym>Flag</sym>
+  </wpt>
+
+  <wpt lat="34.57000" lon="138.95833">
+    <name>DANGER-MIKOMOTO</name>
+    <desc>神子元島。スタートのSSW約5.5M。激流帯。微風＋南西流のとき絶対に流されないこと。</desc>
+    <sym>Danger</sym>
+  </wpt>
+
+  <wpt lat="34.81667" lon="139.40000">
+    <name>DANGER-OSHIMA-LEE</name>
+    <desc>伊豆大島(三原山758m)北東側＝南〜南西風での風の影。潮を取りに南下しすぎると風を失う。</desc>
+    <sym>Danger</sym>
+  </wpt>
+
+  <rte>
+    <name>TSYR2026-CHARCHAN</name>
+    <desc>下田沖 → 爪木崎沖 → 相模灘横断 → 相模網代埼沖灯浮標(右舷) → 小網代湾口 / 実走約45.6NM</desc>
+    <rtept lat="34.66167" lon="138.93833"><name>START</name></rtept>
+    <rtept lat="34.67167" lon="139.00000"><name>WP1-TSUMEKI</name></rtept>
+    <rtept lat="34.91917" lon="139.29944"><name>WP2-MID</name></rtept>
+    <rtept lat="35.10767" lon="139.52800"><name>WP3-CALL5M</name></rtept>
+    <rtept lat="35.16667" lon="139.60000"><name>MARK-AJIRO</name></rtept>
+    <rtept lat="35.16000" lon="139.61000"><name>FINISH</name></rtept>
+  </rte>
+</gpx>
