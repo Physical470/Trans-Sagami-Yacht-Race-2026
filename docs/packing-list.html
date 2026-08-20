@@ -1,0 +1,478 @@
+<title>CHAR CHAN 下田2泊パッキング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#E9EEEF; --surface:#FFFFFF; --surface2:#F3F7F8;
+  --sea:#D3E0E6; --land:#E6DFC9; --coast:#98A6A6;
+  --ink:#10222A; --muted:#5C6E75; --rule:#C7D3D7;
+  --accent:#A6156C; --accent-soft:#F6E4F0;
+  --tide:#0B6E6B; --tide-soft:#DDEEED;
+  --warn:#AF1428; --warn-soft:#F9E3E5;
+  --shadow:0 1px 2px rgba(16,34,42,.06), 0 8px 24px -14px rgba(16,34,42,.28);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+}
+:root[data-theme="dark"]{
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  font-size:16px; line-height:1.72; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.1rem,4vw,2.75rem) clamp(1rem,4vw,2rem) 5rem;
+  display:flex;flex-direction:column;gap:clamp(2rem,5vw,3.25rem)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--muted);line-height:1.4}
+
+/* masthead */
+.mast{display:flex;flex-direction:column;gap:1.1rem;
+  border-top:3px solid var(--ink);padding-top:1.1rem}
+.mast h1{margin:0;font-size:clamp(1.85rem,6.2vw,3rem);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.mast .sub{margin:0;color:var(--muted);font-size:.95rem}
+.boat{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.04em;
+  border:1px solid var(--rule);border-radius:2px;padding:.18rem .5rem;color:var(--muted);background:var(--surface)}
+.tag.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* instrument strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));
+  border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.cell{padding:.8rem .9rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cell:last-child{border-right:0}
+.cell .k{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.13em;font-size:.7rem;color:var(--muted)}
+.cell .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:1.32rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.cell .n{font-size:.76rem;color:var(--muted);line-height:1.4}
+.cell.alert .v{color:var(--warn)}
+
+section{display:flex;flex-direction:column;gap:1rem}
+h2{margin:0;font-size:clamp(1.28rem,3.6vw,1.7rem);line-height:1.3;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2 .no{font-family:"Barlow Condensed",sans-serif;color:var(--accent);margin-right:.5rem;font-weight:700}
+h3{margin:0;font-size:1.02rem;font-weight:700;line-height:1.45}
+p{margin:0;max-width:62ch}
+.lede{color:var(--muted);font-size:.97rem;max-width:62ch}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+strong{font-weight:700}
+mark{background:var(--accent-soft);color:var(--accent);padding:.05em .28em;border-radius:2px;font-weight:700}
+
+/* chart */
+figure{margin:0;border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden}
+.chart{display:block;width:100%;height:auto;background:var(--sea)}
+.chart .lbl{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.chart .lbl.key{fill:var(--accent);font-size:16px}
+.chart .lbl.tide{fill:var(--tide);font-size:14px}
+.chart .lbl.warn{fill:var(--warn);font-size:14px}
+.chart .lbl.land{fill:var(--muted);font-weight:500;stroke:var(--land)}
+.chart .lbl.muted{fill:var(--muted);font-weight:500;font-size:13px}
+figcaption{padding:.75rem .95rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);background:var(--surface2)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-bottom:.35rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:1.4rem;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+
+/* legs */
+.legs{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:3px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.leg{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.9rem;align-items:baseline;
+  padding:.85rem .95rem;border-bottom:1px solid var(--rule)}
+.leg:last-child{border-bottom:0;background:var(--surface2)}
+.leg .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;color:var(--accent);line-height:1}
+.leg .d{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.92rem;white-space:nowrap;color:var(--muted)}
+.leg .d b{color:var(--ink);font-weight:600}
+.leg .t{font-size:.94rem;line-height:1.55}
+.leg .t em{font-style:normal;color:var(--muted);display:block;font-size:.84rem}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.11em;font-size:.74rem;color:var(--muted);background:var(--surface2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{font-weight:700}
+
+/* zone cards */
+.zones{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.zone{border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.zone .hd{display:flex;align-items:baseline;gap:.55rem}
+.zone .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;color:var(--tide);line-height:1}
+.zone .rng{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+.zone p{font-size:.9rem;line-height:1.65}
+.zone .call{font-size:.86rem;background:var(--tide-soft);border-left:3px solid var(--tide);
+  padding:.55rem .7rem;border-radius:0 2px 2px 0;line-height:1.6}
+
+/* callouts */
+.note{border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--surface);
+  padding:.9rem 1rem;border-radius:0 3px 3px 0;font-size:.92rem;line-height:1.65;box-shadow:var(--shadow)}
+.note.danger{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.danger b{color:var(--warn)}
+.note .eyebrow{margin-bottom:.25rem;display:block}
+
+/* checklist */
+ul.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+ul.ck li{display:grid;grid-template-columns:1.1rem 1fr;gap:.65rem;font-size:.93rem;line-height:1.62}
+ul.ck li::before{content:"";width:1.05rem;height:1.05rem;margin-top:.34rem;
+  border:1.5px solid var(--muted);border-radius:2px}
+ul.ck li.crit::before{border-color:var(--warn);background:var(--warn-soft)}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;border-left:2px solid var(--rule);margin-left:.35rem}
+.tl .row{display:grid;grid-template-columns:5.1rem 1fr;gap:.9rem;padding:.55rem 0 .55rem 1rem;position:relative}
+.tl .row::before{content:"";position:absolute;left:-5px;top:1.05rem;width:8px;height:8px;
+  border-radius:50%;background:var(--rule)}
+.tl .row.key::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tl .row.crit::before{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.tl .t{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.88rem;font-weight:600;color:var(--muted);padding-top:.1rem}
+.tl .row.key .t,.tl .row.crit .t{color:var(--ink)}
+.tl .b{font-size:.93rem;line-height:1.6}
+.tl .b em{font-style:normal;display:block;color:var(--muted);font-size:.83rem}
+
+/* finish inset */
+.hook{display:grid;gap:1rem;grid-template-columns:minmax(0,15rem) 1fr;align-items:center}
+@media (max-width:34rem){.hook{grid-template-columns:1fr}}
+.hooksvg{width:100%;height:auto;background:var(--sea);border:1px solid var(--rule);border-radius:3px}
+.hooksvg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;fill:var(--ink)}
+.hooksvg text.a{fill:var(--accent)}
+.hooksvg text.w{fill:var(--warn)}
+
+footer{border-top:1px solid var(--rule);padding-top:1.1rem;color:var(--muted);font-size:.82rem;
+  display:flex;flex-direction:column;gap:.5rem}
+footer a{color:var(--accent)}
+a:focus-visible,li:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .mast,.strip,section{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
+  section:nth-of-type(1){animation-delay:.05s} section:nth-of-type(2){animation-delay:.08s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* packing */
+.prog{position:sticky;top:0;left:0;height:3px;background:var(--rule);z-index:20}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+.rst{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.04em;cursor:pointer;
+  border:1px solid var(--rule);border-radius:2px;padding:.2rem .55rem;color:var(--muted);background:var(--surface)}
+.rst:hover{color:var(--ink);border-color:var(--muted)}
+.rst:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk{border:1px solid var(--rule);border-radius:3px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.pk + .pk{margin-top:.9rem}
+.pk > .hd{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;
+  padding:.75rem .95rem;background:var(--surface2);border-bottom:1px solid var(--rule)}
+.pk > .hd h3{font-size:.99rem}
+.pk .cnt{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);white-space:nowrap}
+.pk.done > .hd{background:var(--accent-soft)}
+.pk.done .cnt{color:var(--accent);font-weight:600}
+.pk ul{list-style:none;margin:0;padding:.3rem .3rem .45rem}
+.pk label{display:grid;grid-template-columns:1.2rem 1fr;gap:.7rem;align-items:start;
+  padding:.5rem .65rem;border-radius:3px;cursor:pointer;font-size:.93rem;line-height:1.62}
+.pk label:hover{background:var(--surface2)}
+.pk input{appearance:none;-webkit-appearance:none;width:1.15rem;height:1.15rem;margin:.22rem 0 0;
+  border:1.6px solid var(--muted);border-radius:3px;background:var(--surface);
+  display:grid;place-content:center;cursor:pointer}
+.pk input:checked{background:var(--accent);border-color:var(--accent)}
+.pk input:checked::after{content:"";width:.6rem;height:.3rem;
+  border-left:2.2px solid var(--surface);border-bottom:2.2px solid var(--surface);
+  transform:rotate(-45deg) translateY(-1px)}
+.pk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk input:checked ~ span{color:var(--muted)}
+.pk input:checked ~ span b{font-weight:400}
+.pk label span em{font-style:normal;display:block;color:var(--muted);font-size:.83rem;margin-top:.1rem}
+</style>
+
+<div class="prog"><i id="pbar"></i></div>
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">下田レースウィークエンド 2026 — 8/21 FRI → 8/23 SUN</p>
+  <h1>CHAR CHAN<br>下田2泊パッキング</h1>
+  <p class="sub">セーリング3日＋2泊。回航 → 石廊崎レース → トランスサガミ</p>
+  <div class="boat">
+    <span class="tag">SAIL 6919</span>
+    <span class="tag">MAT 1070</span>
+    <span class="tag hot" id="total">0 / 0 packed</span>
+    <button class="rst" id="reset" type="button">リセット</button>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="cell"><div class="k">泊数</div><div class="v">2<span style="font-size:.62em"> 泊</span></div><div class="n">下田（武ガ浜/柿崎）</div></div>
+  <div class="cell"><div class="k">セーリング</div><div class="v">3<span style="font-size:.62em"> 日</span></div><div class="n">回航＋2レース</div></div>
+  <div class="cell"><div class="k">荷物</div><div class="v">1<span style="font-size:.62em"> 個</span></div><div class="n">ソフトバッグのみ</div></div>
+  <div class="cell alert"><div class="k">日曜のゴール</div><div class="v">小網代</div><div class="n">下田には戻らない</div></div>
+</div>
+
+<section>
+  <p class="eyebrow">前提</p>
+  <h2>普通の2泊旅行と決定的に違う点が5つある</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>日</th><th>行程</th><th>泊</th></tr></thead>
+      <tbody>
+        <tr><td>8/21（金）</td><td>リビエラ逗子マリーナ → 下田へ回航（〜45M）</td><td>下田</td></tr>
+        <tr><td>8/22（土）</td><td>石廊崎レース 10:00–15:00 ／ 17:00 前夜祭（伊豆漁協広場・徒歩7分）</td><td>下田</td></tr>
+        <tr class="hi"><td>8/23（日）</td><td>トランスサガミ 10:00 スタート → <b>小網代（シーボニア）着</b>（最長 24:00）</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="zones">
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">1</span><h3>荷物は相模灘を渡る</h3></div>
+      <p>日曜のゴールは下田ではなく小網代。<strong>持ち込んだ荷物は全部そのまま横断します。</strong>置いていく・後から取りに戻る、ができません。</p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">2</span><h3>ソフトバッグ1個</h3></div>
+      <p>スーツケース・ハードケースは論外（艇内に収まらない／転がる／重量が効く）。<strong>MAT 1070 は軽排水量艇です。</strong></p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">3</span><h3>バッグに名前を書く</h3></div>
+      <p>20艇前後が武ガ浜に並びます。艇内は<strong>同じような黒いバッグだらけ</strong>になります。</p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">4</span><h3>暑さは戦力の問題</h3></div>
+      <p>8月の伊豆で、日曜は最長14時間デッキ。<strong>快適さではなくパフォーマンスの話</strong>として装備してください。</p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">5</span><h3>日没18:22を跨ぐ</h3></div>
+      <p>日曜はナイトフィニッシュの可能性が高い。<strong>夜間装備をバッグの奥にしまわないこと。</strong></p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">最終確認</p>
+  <h2>これを忘れると詰む 10項目</h2>
+  <div class="pk">
+    <div class="hd"><h3>出発前にこの10個だけ指差し確認</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span><b>ライフジャケット</b>（ライト・ホイッスル付き／OSR カテゴリー3 対応）</span></label></li>
+      <li><label><input type="checkbox"><span><b>ハーネス＋テザー</b>（日曜は OSR カテゴリー3）</span></label></li>
+      <li><label><input type="checkbox"><span><b>携帯電話＋防水ケース＋モバイルバッテリー2個＋ケーブル</b><br><em>艇として「防水対策した電話2台＋充電器/予備バッテリー」が標準ペナルティー +1分 の対象</em></span></label></li>
+      <li><label><input type="checkbox"><span><b>ヘッドランプ</b>（赤色モード付き／予備電池）</span></label></li>
+      <li><label><input type="checkbox"><span><b>帽子（あご紐付き）</b> — 紐なしは初日で失います</span></label></li>
+      <li><label><input type="checkbox"><span><b>サングラス＋ストラップ＋予備1本</b></span></label></li>
+      <li><label><input type="checkbox"><span><b>日焼け止め SPF50+</b> — 3日分。1本では足りません</span></label></li>
+      <li><label><input type="checkbox"><span><b>経口補水液／塩タブレット</b></span></label></li>
+      <li><label><input type="checkbox"><span><b>セーリンググローブ</b>（使い込んだもの＋予備）</span></label></li>
+      <li><label><input type="checkbox"><span><b>JSAF 会員証・健康保険証・身分証</b></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">詰めるとき</p>
+  <h2>カテゴリー別</h2>
+
+  <div class="pk">
+    <div class="hd"><h3>A. 個人セーリング装備</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>ライフジャケット（膨張式なら<b>ボンベの状態を出発前に点検</b>）</span></label></li>
+      <li><label><input type="checkbox"><span>ハーネス＋テザー（日曜必須／土曜はカテゴリー4）</span></label></li>
+      <li><label><input type="checkbox"><span>セーリンググローブ ×2 — 1つは予備。3日間で確実に傷みます</span></label></li>
+      <li><label><input type="checkbox"><span>デッキシューズ／セーリングブーツ（濡れても滑らないもの）</span></label></li>
+      <li><label><input type="checkbox"><span>スプレージャケット・薄手フーリー（夜間・雨・スプレー用）</span></label></li>
+      <li><label><input type="checkbox"><span>セーリングパンツ or 速乾ショーツ</span></label></li>
+      <li><label><input type="checkbox"><span>ラッシュガード／長袖 UV シャツ ×3 — <b>日焼け防止は長袖が最強</b></span></label></li>
+      <li><label><input type="checkbox"><span>速乾 T シャツ ×3〜4 ／ 速乾アンダーウェア ×3</span></label></li>
+      <li><label><input type="checkbox"><span>帽子（あご紐必須）＋予備のキャップ</span></label></li>
+      <li><label><input type="checkbox"><span>サングラス（偏光）＋ストラップ＋予備</span></label></li>
+      <li><label><input type="checkbox"><span>ネックゲイター／フェイスカバー — 首の日焼けは効きます</span></label></li>
+      <li><label><input type="checkbox"><span>セーリングナイフ・ホイッスル（ライフジャケット付属でなければ）</span></label></li>
+      <li><label><input type="checkbox"><span>個人用ストロボ／ライト（落水時）</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>B. 暑さ対策 — 日曜は8〜12時間</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>経口補水液（粉末タイプが軽い）／塩タブレット</span></label></li>
+      <li><label><input type="checkbox"><span>個人用の水筒・ボトル（<b>名前を書く</b>）</span></label></li>
+      <li><label><input type="checkbox"><span>冷却タオル・冷感シート</span></label></li>
+      <li><label><input type="checkbox"><span>日焼け止め SPF50+ ×2本 ／ リップクリーム（UV）</span></label></li>
+      <li><label><input type="checkbox"><span>日焼け後のケア（アロエジェル等）</span></label></li>
+      <li><label><input type="checkbox"><span>汗拭きシート — シャワー事情が限られます</span></label></li>
+      <li><label><input type="checkbox"><span>行動食：ゼリー飲料・塩気のあるもの・バー類<br><em>日曜は最長14時間。「これで足りる」と思う量の1.5倍</em></span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>C. 夜間装備 — 奥にしまわない</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>ヘッドランプ（<b>赤色モード</b>／予備電池）</span></label></li>
+      <li><label><input type="checkbox"><span><b>強力なハンドライト — セールナンバーを照らす用</b><br><em>SI 10-3：夜間フィニッシュ時は自艇を特定できるよう努力する義務</em></span></label></li>
+      <li><label><input type="checkbox"><span>夜用の防寒（8月でも海上の夜は冷える。薄手フーリー＋ウインドシェル）</span></label></li>
+      <li><label><input type="checkbox"><span>手元用の小型ライト（ナビ・ログ記入用）</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>D. 潮ログ用 — 戦略を実行するための道具</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span><b>防水ノート</b>（耐水紙）or ラミネートしたログシート</span></label></li>
+      <li><label><input type="checkbox"><span><b>油性ペン ×2</b> — 濡れても書ける。1本は必ず失くします</span></label></li>
+      <li><label><input type="checkbox"><span>クリップボード（バンジー付きだと風で飛びません）</span></label></li>
+      <li><label><input type="checkbox"><span><b>双眼鏡</b> — 岸組・沖組の相対速度／ブイ周辺の運営艇確認</span></label></li>
+      <li><label><input type="checkbox"><span>腕時計（防水・カウントダウンタイマー付き）</span></label></li>
+      <li><label><input type="checkbox"><span>下田・三崎の<b>潮汐表を紙で</b>（電池切れ対策）</span></label></li>
+      <li><label><input type="checkbox"><span>コース図・SI・標準ペナルティーリストを印刷して防水ケースに</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>E. 船中泊・生活</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>寝袋 or トラベルシーツ（8月なので薄手で十分）</span></label></li>
+      <li><label><input type="checkbox"><span>タオル ×2（速乾）／バスタオル1枚</span></label></li>
+      <li><label><input type="checkbox"><span>洗面用具（歯ブラシ・小さいシャンプー）</span></label></li>
+      <li><label><input type="checkbox"><span><b>耳栓＋アイマスク</b> — 20艇が並ぶ岸壁。エンジン音と人声で寝られません</span></label></li>
+      <li><label><input type="checkbox"><span>虫よけ・かゆみ止め（岸壁と前夜祭会場）</span></label></li>
+      <li><label><input type="checkbox"><span>ゴミ袋 — 武ガ浜は<b>4分別</b>：ペットボトル／缶／びん／燃えるゴミ</span></label></li>
+      <li><label><input type="checkbox"><span>サンダル（上陸用・濡れてもいいもの）</span></label></li>
+      <li><label><input type="checkbox"><span>小さめの折りたたみ傘 or ポンチョ</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>F. 陸上・前夜祭（8/22 17:00〜）</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>乾いた T シャツ・短パン — <b>匂いのない服を1セット確保しておく</b></span></label></li>
+      <li><label><input type="checkbox"><span>羽織るもの（夜の屋外）</span></label></li>
+      <li><label><input type="checkbox"><span><b>現金</b> — 下田の商店・自販機・日帰り温泉。カード非対応の店があります</span></label></li>
+      <li><label><input type="checkbox"><span>歩ける靴（武ガ浜から会場まで徒歩約7分）</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>G. 医薬品・救急</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span><b>酔い止め</b> — 自分は平気でも、誰かが必ず要ります</span></label></li>
+      <li><label><input type="checkbox"><span>鎮痛剤・胃薬・下痢止め</span></label></li>
+      <li><label><input type="checkbox"><span>絆創膏（防水）・テーピング・消毒</span></label></li>
+      <li><label><input type="checkbox"><span>常用薬（<b>3日分＋予備1日分</b>）</span></label></li>
+      <li><label><input type="checkbox"><span>目薬 — 塩水と日差しで確実に酷使します</span></label></li>
+      <li><label><input type="checkbox"><span>熱中症用の冷却剤</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>H. 書類・貴重品</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>JSAF 会員証（艇長は必須。乗員も念のため）</span></label></li>
+      <li><label><input type="checkbox"><span>健康保険証・身分証（免許証）／現金＋カード</span></label></li>
+      <li><label><input type="checkbox"><span>防水の貴重品ポーチ — 艇内は必ず濡れます</span></label></li>
+      <li><label><input type="checkbox"><span>緊急連絡先メモ（紙で）<br><em>シーボニアレース本部 046-882-1286（日 12:00〜）／下田レース本部 046-887-0760（土 07:30〜17:00）／海保 118</em></span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>I. 電子機器</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>スマートフォン＋<b>防水ケース</b></span></label></li>
+      <li><label><input type="checkbox"><span>モバイルバッテリー ×2（大容量。<b>艇の電源はレース機器優先</b>）</span></label></li>
+      <li><label><input type="checkbox"><span>充電ケーブル（Lightning / USB-C / 予備1本）</span></label></li>
+      <li><label><input type="checkbox"><span>充電器（マルチポート1個あると船内が平和になります）</span></label></li>
+      <li><label><input type="checkbox"><span>予備電池（ヘッドランプ・ライト用）</span></label></li>
+      <li><label><input type="checkbox"><span>GoPro・カメラ（任意。充電と防水は自己責任で）</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">持っていかない方がいいもの</p>
+  <h2>減らすことも装備のうち</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>×</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td><b>スーツケース・ハードケース</b></td><td>艇内に収まらず、転がって危険</td></tr>
+        <tr><td><b>綿100%の服</b></td><td>濡れると乾かず、夜に体温を奪う</td></tr>
+        <tr><td><b>紐なしの帽子・ストラップなしのサングラス</b></td><td>海に献上するだけ</td></tr>
+        <tr><td><b>必要以上の着替え</b></td><td>軽排水量艇。乗員の荷物も艇速に効く</td></tr>
+        <tr><td><b>大量の缶ビール</b></td><td>重量。前夜祭は会場でどうぞ</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">出発直前 — 8/21 朝</p>
+  <h2>玄関を出る前の7項目</h2>
+  <div class="pk">
+    <div class="hd"><h3>最終チェック</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>全員のバッグに<b>名前</b>が書いてあるか</span></label></li>
+      <li><label><input type="checkbox"><span>モバイルバッテリーは<b>満充電</b>か</span></label></li>
+      <li><label><input type="checkbox"><span>ライフジャケットのボンベ・ライトは生きているか</span></label></li>
+      <li><label><input type="checkbox"><span>ヘッドランプの電池は新品か</span></label></li>
+      <li><label><input type="checkbox"><span>常用薬を持ったか</span></label></li>
+      <li><label><input type="checkbox"><span><b>土曜の朝までに OSR カテゴリー3 の装備が艇にあるか</b><br><em>土曜はカテゴリー4。降ろしたものは日曜までに必ず戻す</em></span></label></li>
+      <li><label><input type="checkbox"><span>潮汐表・SI・コース図を印刷したか</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><b>関連：</b><a href="https://claude.ai/code/artifact/9e255935-125c-4153-822a-52ee55939289">石廊崎往復プラン（8/22）</a> ／ <a href="https://claude.ai/code/artifact/aa87071f-7b61-4b62-84f9-94cf2d405ba8">相模灘横断プラン（8/23）</a></p>
+  <p>日程・停泊条件は NOR / SI（2026-08-14 版）による。武ガ浜の無料停泊は 8/21〜23、槍づけ（要アンカリング）もしくは横づけ。チェック状態はこの端末に保存されます。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.pk input[type=checkbox]'));
+  var KEY = 'charchan-packing-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  boxes.forEach(function(b, i){ b.dataset.i = i; if (saved[i]) b.checked = true; });
+
+  function refresh(){
+    document.querySelectorAll('.pk').forEach(function(card){
+      var all = card.querySelectorAll('input[type=checkbox]');
+      var on = card.querySelectorAll('input[type=checkbox]:checked');
+      var cnt = card.querySelector('.cnt');
+      if (cnt) cnt.textContent = on.length + ' / ' + all.length;
+      card.classList.toggle('done', all.length > 0 && on.length === all.length);
+    });
+    var on = boxes.filter(function(b){ return b.checked; }).length;
+    var t = document.getElementById('total');
+    if (t) t.textContent = on + ' / ' + boxes.length + ' packed';
+    var bar = document.getElementById('pbar');
+    if (bar) bar.style.width = (boxes.length ? (on / boxes.length * 100) : 0) + '%';
+  }
+  function save(){
+    var o = {};
+    boxes.forEach(function(b, i){ if (b.checked) o[i] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', function(){ refresh(); save(); }); });
+  var r = document.getElementById('reset');
+  if (r) r.addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    refresh(); save();
+  });
+  refresh();
+})();
+</script>

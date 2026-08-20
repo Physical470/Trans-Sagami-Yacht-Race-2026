@@ -15,6 +15,13 @@
 
 ## 資料
 
+### 週末共通
+
+| ファイル | 内容 |
+|---------|------|
+| [docs/packing-list.md](docs/packing-list.md) | 2泊分の持ち物リスト（セーリング3日＋2泊） |
+| [docs/packing-list.html](docs/packing-list.html) | タップでチェックできる版<br>公開URL: https://claude.ai/code/artifact/17259851-5ca0-4695-9742-26c0be63edd2 |
+
 ### 8月22日（土）石廊崎レース
 
 | ファイル | 内容 |
