@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Irouzaki Race 2026 / CHAR CHAN"
+     xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>第19回静岡県知事杯石廊崎レース 2026 - CHAR CHAN</name>
+    <desc>石廊崎沖ブイのみSI記載の確定値。他は付属図からの読み取り概算。プロッタ投入前に海図で確認すること。</desc>
+    <time>2026-08-20T00:00:00Z</time>
+  </metadata>
+
+  <wpt lat="34.66000" lon="138.93833">
+    <name>START-FIN</name>
+    <desc>スタート/フィニッシュエリア（下田港南方沖・州佐里崎〜多々戸浜沖）。スタート=運営艇(オレンジ旗,北西,スターボード端)と黄色ブイ(南東,ポート端)、南西へ切る。フィニッシュ=運営艇(ブルー旗,南東,スターボード端)と同じ黄色ブイ、北東へ切る。翌日のトランスサガミとほぼ同じ海面。</desc>
+    <sym>Flag</sym>
+  </wpt>
+
+  <wpt lat="34.59583" lon="138.84583">
+    <name>MARK-IROU</name>
+    <desc>石廊崎沖ブイ（オレンジ色円筒）N34-35.750 E138-50.750 ★SI記載の確定値★ 反時計回航＝左舷に見て通過。石廊崎の南約0.5M。コース短縮時は回航せず、ブイを右舷・運営艇(南側)を左舷に見て西向きにライン通過。</desc>
+    <sym>Buoy</sym>
+  </wpt>
+
+  <wpt lat="34.60650" lon="138.86130">
+    <name>WP-1M</name>
+    <desc>残航1M地点（マークの050度1.0M）。ここから先が石廊崎の潮流加速帯。到達前に回航後のレーンを決めておく。短縮の有無もこの手前で確認。</desc>
+    <sym>Waypoint</sym>
+  </wpt>
+
+  <wpt lat="34.64000" lon="138.90500">
+    <name>WP-TOJI</name>
+    <desc>田牛・龍宮窟沖。ランバムラインの離岸距離が最小（約0.19M）になる区間。岩礁に注意し離岸距離の下限を先に決めること。</desc>
+    <sym>Danger</sym>
+  </wpt>
+
+  <wpt lat="34.62800" lon="138.87200">
+    <name>WP-YUMIGAHAMA</name>
+    <desc>弓ヶ浜（湊）沖。入り江で流れが緩む＝逆潮時の弱流帯・反流を拾う候補エリア。</desc>
+    <sym>Waypoint</sym>
+  </wpt>
+
+  <wpt lat="34.57000" lon="138.95833">
+    <name>DANGER-MIKOMOTO</name>
+    <desc>神子元島。石廊崎沖ブイのESE約5.8M。石廊崎との水道に流れが集中する激流帯。コース外だが流況の影響源。</desc>
+    <sym>Danger</sym>
+  </wpt>
+
+  <rte>
+    <name>IROUZAKI2026-CHARCHAN</name>
+    <desc>下田港沖スタート → 石廊崎沖ブイ(反時計回航/左舷) → 下田沖フィニッシュ / 往復 約11.9NM (230T / 050T)</desc>
+    <rtept lat="34.66000" lon="138.93833"><name>START</name></rtept>
+    <rtept lat="34.64000" lon="138.90500"><name>WP-TOJI</name></rtept>
+    <rtept lat="34.60650" lon="138.86130"><name>WP-1M</name></rtept>
+    <rtept lat="34.59583" lon="138.84583"><name>MARK-IROU</name></rtept>
+    <rtept lat="34.60650" lon="138.86130"><name>WP-1M-R</name></rtept>
+    <rtept lat="34.66000" lon="138.93833"><name>FINISH</name></rtept>
+  </rte>
+</gpx>

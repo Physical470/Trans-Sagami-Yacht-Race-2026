@@ -1,0 +1,522 @@
+<title>CHAR CHAN 石廊崎往復プラン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#E9EEEF; --surface:#FFFFFF; --surface2:#F3F7F8;
+  --sea:#D3E0E6; --land:#E6DFC9; --coast:#98A6A6;
+  --ink:#10222A; --muted:#5C6E75; --rule:#C7D3D7;
+  --accent:#A6156C; --accent-soft:#F6E4F0;
+  --tide:#0B6E6B; --tide-soft:#DDEEED;
+  --warn:#AF1428; --warn-soft:#F9E3E5;
+  --shadow:0 1px 2px rgba(16,34,42,.06), 0 8px 24px -14px rgba(16,34,42,.28);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+}
+:root[data-theme="dark"]{
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  font-size:16px; line-height:1.72; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.1rem,4vw,2.75rem) clamp(1rem,4vw,2rem) 5rem;
+  display:flex;flex-direction:column;gap:clamp(2rem,5vw,3.25rem)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--muted);line-height:1.4}
+
+/* masthead */
+.mast{display:flex;flex-direction:column;gap:1.1rem;
+  border-top:3px solid var(--ink);padding-top:1.1rem}
+.mast h1{margin:0;font-size:clamp(1.85rem,6.2vw,3rem);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.mast .sub{margin:0;color:var(--muted);font-size:.95rem}
+.boat{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.04em;
+  border:1px solid var(--rule);border-radius:2px;padding:.18rem .5rem;color:var(--muted);background:var(--surface)}
+.tag.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* instrument strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));
+  border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.cell{padding:.8rem .9rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cell:last-child{border-right:0}
+.cell .k{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.13em;font-size:.7rem;color:var(--muted)}
+.cell .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:1.32rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.cell .n{font-size:.76rem;color:var(--muted);line-height:1.4}
+.cell.alert .v{color:var(--warn)}
+
+section{display:flex;flex-direction:column;gap:1rem}
+h2{margin:0;font-size:clamp(1.28rem,3.6vw,1.7rem);line-height:1.3;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2 .no{font-family:"Barlow Condensed",sans-serif;color:var(--accent);margin-right:.5rem;font-weight:700}
+h3{margin:0;font-size:1.02rem;font-weight:700;line-height:1.45}
+p{margin:0;max-width:62ch}
+.lede{color:var(--muted);font-size:.97rem;max-width:62ch}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+strong{font-weight:700}
+mark{background:var(--accent-soft);color:var(--accent);padding:.05em .28em;border-radius:2px;font-weight:700}
+
+/* chart */
+figure{margin:0;border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden}
+.chart{display:block;width:100%;height:auto;background:var(--sea)}
+.chart .lbl{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.chart .lbl.key{fill:var(--accent);font-size:16px}
+.chart .lbl.tide{fill:var(--tide);font-size:14px}
+.chart .lbl.warn{fill:var(--warn);font-size:14px}
+.chart .lbl.land{fill:var(--muted);font-weight:500;stroke:var(--land)}
+.chart .lbl.muted{fill:var(--muted);font-weight:500;font-size:13px}
+figcaption{padding:.75rem .95rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);background:var(--surface2)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-bottom:.35rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:1.4rem;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+
+/* legs */
+.legs{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:3px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.leg{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.9rem;align-items:baseline;
+  padding:.85rem .95rem;border-bottom:1px solid var(--rule)}
+.leg:last-child{border-bottom:0;background:var(--surface2)}
+.leg .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;color:var(--accent);line-height:1}
+.leg .d{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.92rem;white-space:nowrap;color:var(--muted)}
+.leg .d b{color:var(--ink);font-weight:600}
+.leg .t{font-size:.94rem;line-height:1.55}
+.leg .t em{font-style:normal;color:var(--muted);display:block;font-size:.84rem}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.11em;font-size:.74rem;color:var(--muted);background:var(--surface2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{font-weight:700}
+
+/* zone cards */
+.zones{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.zone{border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.zone .hd{display:flex;align-items:baseline;gap:.55rem}
+.zone .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;color:var(--tide);line-height:1}
+.zone .rng{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+.zone p{font-size:.9rem;line-height:1.65}
+.zone .call{font-size:.86rem;background:var(--tide-soft);border-left:3px solid var(--tide);
+  padding:.55rem .7rem;border-radius:0 2px 2px 0;line-height:1.6}
+
+/* callouts */
+.note{border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--surface);
+  padding:.9rem 1rem;border-radius:0 3px 3px 0;font-size:.92rem;line-height:1.65;box-shadow:var(--shadow)}
+.note.danger{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.danger b{color:var(--warn)}
+.note .eyebrow{margin-bottom:.25rem;display:block}
+
+/* checklist */
+ul.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+ul.ck li{display:grid;grid-template-columns:1.1rem 1fr;gap:.65rem;font-size:.93rem;line-height:1.62}
+ul.ck li::before{content:"";width:1.05rem;height:1.05rem;margin-top:.34rem;
+  border:1.5px solid var(--muted);border-radius:2px}
+ul.ck li.crit::before{border-color:var(--warn);background:var(--warn-soft)}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;border-left:2px solid var(--rule);margin-left:.35rem}
+.tl .row{display:grid;grid-template-columns:5.1rem 1fr;gap:.9rem;padding:.55rem 0 .55rem 1rem;position:relative}
+.tl .row::before{content:"";position:absolute;left:-5px;top:1.05rem;width:8px;height:8px;
+  border-radius:50%;background:var(--rule)}
+.tl .row.key::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tl .row.crit::before{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.tl .t{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.88rem;font-weight:600;color:var(--muted);padding-top:.1rem}
+.tl .row.key .t,.tl .row.crit .t{color:var(--ink)}
+.tl .b{font-size:.93rem;line-height:1.6}
+.tl .b em{font-style:normal;display:block;color:var(--muted);font-size:.83rem}
+
+/* finish inset */
+.hook{display:grid;gap:1rem;grid-template-columns:minmax(0,15rem) 1fr;align-items:center}
+@media (max-width:34rem){.hook{grid-template-columns:1fr}}
+.hooksvg{width:100%;height:auto;background:var(--sea);border:1px solid var(--rule);border-radius:3px}
+.hooksvg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;fill:var(--ink)}
+.hooksvg text.a{fill:var(--accent)}
+.hooksvg text.w{fill:var(--warn)}
+
+footer{border-top:1px solid var(--rule);padding-top:1.1rem;color:var(--muted);font-size:.82rem;
+  display:flex;flex-direction:column;gap:.5rem}
+footer a{color:var(--accent)}
+a:focus-visible,li:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .mast,.strip,section{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
+  section:nth-of-type(1){animation-delay:.05s} section:nth-of-type(2){animation-delay:.08s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">第19回 静岡県知事杯 石廊崎レース — 2026.08.22 SAT</p>
+  <h1>CHAR CHAN<br>石廊崎往復プラン</h1>
+  <p class="sub">下田港沖 → 石廊崎沖ブイ（左舷に見て反時計回航）→ 下田沖</p>
+  <div class="boat">
+    <span class="tag">SAIL 6919</span>
+    <span class="tag">MAT 1070</span>
+    <span class="tag">リビエラ逗子マリーナ</span>
+    <span class="tag hot">IRC-A ／ TCC 1.063 ＝ 15艇中12番目</span>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="cell"><div class="k">往復距離</div><div class="v">11.9<span style="font-size:.68em"> NM</span></div><div class="n">5.97M の往復</div></div>
+  <div class="cell"><div class="k">往路</div><div class="v">230°</div><div class="n">復路 050°</div></div>
+  <div class="cell"><div class="k">スタート</div><div class="v">10:00</div><div class="n">予告 09:55</div></div>
+  <div class="cell alert"><div class="k">タイムリミット</div><div class="v">15:00</div><div class="n">最低平均 2.39 kt</div></div>
+  <div class="cell"><div class="k">回航</div><div class="v">左舷</div><div class="n">短縮時は右舷</div></div>
+</div>
+
+<section>
+  <p class="eyebrow">まず押さえる</p>
+  <h2>翌日のトランスサガミとは、立場が真逆になる</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>石廊崎レース 8/22</th><th>トランスサガミ 8/23</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>クラス内の位置</td><td><b>IRC-A の 12/15艇<br>＝11艇からもらう側</b></td><td>IRC-B の 1/21艇<br>＝20艇全員に与える側</td></tr>
+        <tr><td>距離</td><td class="num">11.9 NM</td><td class="num">45.6 NM</td></tr>
+        <tr><td>タイムリミット</td><td>15:00（最低平均 2.39 kt）</td><td>24:00（最低平均 3.26 kt）</td></tr>
+        <tr><td>OSR</td><td>カテゴリー4</td><td>カテゴリー3</td></tr>
+        <tr><td>X旗／DNS</td><td>スタート後 <b>15分</b></td><td>スタート後 30分</td></tr>
+        <tr><td>標準ペナルティー</td><td>3項目（5マイル通報なし）</td><td>4項目（5マイル通報あり）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <span class="eyebrow">距離が 1/4 ＝ 1分の価値が 4倍</span>
+    45マイルなら取り返せる3分のミスが、12マイルでは取り返せません。<b>この日は「大きな作戦」より「小さなミスをゼロにすること」が順位を決めます。</b>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">コース</p>
+  <h2>6マイルの海岸線レース、往復。直線は浜から0.2〜0.5マイル</h2>
+  <p class="lede">石廊崎沖ブイの位置は SI に明記された確定値 <span class="mono">N34°35.750′ E138°50.750′</span>。石廊崎の南 約0.5M。スタート／フィニッシュ海面は<strong>翌日のトランスサガミとほぼ同じ</strong>です。</p>
+
+  <figure>
+    <svg viewBox="0 0 657 756" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ct2 cd2" class="chart">
+<title id="ct2">石廊崎レース コース図</title><desc id="cd2">下田港沖のスタートから南西へ約6マイル、伊豆半島南岸に沿って石廊崎沖ブイまで走り、ブイを左舷に見て反時計回航して同じ道を戻る往復コース。直線は浜から0.2〜0.5マイルしか離れていない。石廊崎から神子元島にかけては潮流が集中する瀬・潮波の帯。</desc>
+<defs>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--accent)"/></marker>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--tide)"/></marker>
+</defs>
+<rect width="657" height="756" fill="var(--sea)"/>
+<g stroke="var(--rule)" stroke-width="1" opacity=".5"><line x1="0" y1="714.0" x2="657" y2="714.0"/><line x1="0" y1="504.0" x2="657" y2="504.0"/><line x1="0" y1="294.0" x2="657" y2="294.0"/><line x1="0" y1="84.0" x2="657" y2="84.0"/><line x1="0.0" y1="0" x2="0.0" y2="756"/><line x1="172.8" y1="0" x2="172.8" y2="756"/><line x1="345.6" y1="0" x2="345.6" y2="756"/><line x1="518.4" y1="0" x2="518.4" y2="756"/></g>
+<polygon points="148.6,499.8 179.7,562.8 362.9,621.6 518.4,672.0 449.3,688.8 276.5,638.4 131.3,546.0" fill="var(--warn)" opacity=".16"/>
+<polygon points="0.0,315.0 34.6,369.6 69.1,411.6 103.7,445.2 138.2,478.8 159.0,491.4 179.7,474.6 207.4,457.8 221.2,420.0 241.9,386.4 269.6,373.8 304.1,361.2 335.2,344.4 366.3,331.8 394.0,306.6 425.1,285.6 452.7,264.6 480.4,247.8 504.6,231.0 514.9,201.6 546.0,218.4 594.4,205.8 622.1,168.0 656.6,126.0 656.6,126.0 656.6,0.0 0.0,0.0" fill="var(--land)" stroke="var(--coast)" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="546.0,607.6 554.7,608.4 562.8,610.6 569.8,614.2 575.1,618.8 578.5,624.2 579.6,630.0 578.5,635.8 575.1,641.2 569.8,645.8 562.8,649.4 554.7,651.6 546.0,652.4 537.3,651.6 529.2,649.4 522.3,645.8 516.9,641.2 513.6,635.8 512.4,630.0 513.6,624.2 516.9,618.8 522.3,614.2 529.2,610.6 537.3,608.4 546.0,607.6" fill="var(--land)" stroke="var(--coast)" stroke-width="1.4"/>
+<line x1="195.1" y1="632.3" x2="392.4" y2="560.5" stroke="var(--tide)" stroke-width="3.5" stroke-linecap="round" marker-start="url(#a4)" marker-end="url(#a4)" opacity=".9"/>
+<line x1="476.9" y1="252.0" x2="158.4" y2="521.5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="463.4" y1="235.9" x2="144.9" y2="505.4" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#a3)"/>
+<line x1="171.9" y1="537.6" x2="490.4" y2="268.1" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#a3)"/>
+<path d="M144.9,505.4 A 20 20 0 1 0 171.9,537.6" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="476.9" cy="252.0" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.2"/>
+<circle cx="158.4" cy="521.5" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.2"/>
+<circle cx="211.8" cy="476.7" r="3.5" fill="var(--muted)"/>
+<circle cx="366.3" cy="331.8" r="3.5" fill="var(--muted)"/>
+<circle cx="241.9" cy="386.4" r="3.5" fill="var(--muted)"/>
+<text x="490.9" y="238.0" class="lbl key" text-anchor="start">START / FINISH</text>
+<text x="174.4" y="555.5" class="lbl key" text-anchor="start">石廊崎沖ブイ</text>
+<text x="174.4" y="573.5" class="lbl warn" text-anchor="start">左舷に見て反時計回航</text>
+<text x="151.0" y="483.4" class="lbl land" text-anchor="end">石廊崎</text>
+<text x="104.8" y="424.6" class="lbl land" text-anchor="start">中木・ヒリゾ浜</text>
+<text x="223.8" y="490.7" class="lbl muted" text-anchor="start">残航1M</text>
+<text x="241.9" y="375.4" class="lbl land" text-anchor="middle">弓ヶ浜</text>
+<text x="308.1" y="350.2" class="lbl land" text-anchor="start">逢ヶ浜</text>
+<text x="366.3" y="320.8" class="lbl land" text-anchor="middle">田牛</text>
+<text x="522.9" y="193.6" class="lbl land" text-anchor="start">下田港</text>
+<text x="564.0" y="634.0" class="lbl land" text-anchor="start">神子元島</text>
+<text x="407.8" y="688.8" class="lbl warn" text-anchor="middle">瀬・潮波／流れが集中</text>
+<text x="293.8" y="620.4" class="lbl tide" text-anchor="middle">潮流軸（東西に反転）</text>
+<text x="274.9" y="335.9" class="lbl key" text-anchor="middle">往路 230°T</text>
+<text x="360.3" y="437.8" class="lbl key" text-anchor="middle">復路 050°T</text>
+<g transform="translate(36,46)" opacity=".75"><path d="M0,-24 L6,9 L0,3 L-6,9 z" fill="var(--muted)"/><text x="0" y="26" text-anchor="middle" class="lbl muted" style="font-size:13px">N</text></g>
+<g opacity=".8"><line x1="486.6" y1="720.0" x2="626.6" y2="720.0" stroke="var(--muted)" stroke-width="3"/><line x1="486.6" y1="714.0" x2="486.6" y2="726.0" stroke="var(--muted)" stroke-width="3"/><line x1="626.6" y1="714.0" x2="626.6" y2="726.0" stroke="var(--muted)" stroke-width="3"/><text x="556.6" y="708.0" text-anchor="middle" class="lbl muted" style="font-size:13px">2 NM</text></g>
+</svg>
+    <figcaption>
+      <div class="legend">
+        <span><i class="sw" style="border-color:var(--accent)"></i>往路・復路</span>
+        <span><i class="sw" style="border-color:var(--muted);border-top-style:dotted"></i>直線（浜から0.2〜0.5M）</span>
+        <span><i class="sw" style="border-color:var(--tide)"></i>潮流軸</span>
+        <span><i class="sw" style="border-color:var(--warn)"></i>瀬・潮波の帯</span>
+      </div>
+      石廊崎沖ブイのみ SI 記載の確定値。他は付属図からの読み取り概算で、海岸線は模式図です。岩礁（大根島・カツオ島ほか）が点在するため、<strong>離岸距離の下限は海図で先に決めること</strong>。
+    </figcaption>
+  </figure>
+
+  <div class="legs">
+    <div class="leg"><span class="z">往</span><span class="t">スタート → 石廊崎沖ブイ<em>海岸線ビート想定。田牛沖では直線の離岸が0.19Mしかない</em></span><span class="d"><b>5.97</b> NM ／ <b>230</b>°T</span></div>
+    <div class="leg"><span class="z">復</span><span class="t">石廊崎沖ブイ → フィニッシュ<em>南寄りの風なら A セールのランニング</em></span><span class="d"><b>5.97</b> NM ／ <b>050</b>°T</span></div>
+    <div class="leg"><span class="z">Σ</span><span class="t">合計（実走は 0.3〜0.5M のオフィングで 12.0〜12.3M）</span><span class="d"><b>11.9</b> NM</span></div>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>離岸距離が最小になる地点</th><th class="num">直線の離岸</th><th>平均SOG</th><th class="num">所要</th><th class="num">フィニッシュ</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>田牛・龍宮窟沖</td><td class="num">0.19 NM</td><td class="num">7.0 kt</td><td class="num">1h42m</td><td class="num">11:42</td></tr>
+        <tr><td>中木・ヒリゾ浜沖</td><td class="num">0.34 NM</td><td class="num">6.0 kt</td><td class="num">1h59m</td><td class="num">11:59</td></tr>
+        <tr><td>逢ヶ浜沖</td><td class="num">0.47 NM</td><td class="num">5.0 kt</td><td class="num">2h23m</td><td class="num">12:23</td></tr>
+        <tr><td>弓ヶ浜（湊）沖</td><td class="num">0.84 NM</td><td class="num">4.0 kt</td><td class="num">2h59m</td><td class="num">12:59</td></tr>
+        <tr><td>—</td><td class="num">—</td><td class="num">2.39 kt</td><td class="num">5h00m</td><td class="num">15:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">※往路が上りなら実走は約14 NM。上表より対水速度は15〜20%高く必要になります。</p>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">★ 取り違え厳禁 ★</p>
+  <h2>通常回航は「左舷」。コース短縮なら「右舷」で手が逆になる</h2>
+  <div class="hook" style="grid-template-columns:1fr 1fr">
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      <h3>通常：反時計回航＝左舷</h3>
+      <svg class="hooksvg" viewBox="0 0 250 195" role="img" aria-label="通常回航: 石廊崎沖ブイを左舷に見て反時計回りに回航する図">
+<path d="M0,0 L250,0 L250,26 C200,34 150,30 100,40 C60,48 30,44 0,38 z" fill="var(--land)" stroke="var(--coast)" stroke-width="1.2"/>
+<text x="18" y="22" style="font-size:11px;fill:var(--muted)">石廊崎</text>
+<path d="M238,44 L101.1,77.9" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M101.1,77.9 L98.5,79.0 L96.0,80.3 L93.6,81.8 L91.4,83.5 L89.4,85.4 L87.5,87.4 L85.8,89.6 L84.3,92.0 L83.0,94.5 L81.9,97.1 L81.1,99.7 L80.5,102.4 L80.1,105.2 L80.0,108.0 L80.1,110.8 L80.5,113.6 L81.1,116.3 L81.9,118.9 L83.0,121.5 L84.3,124.0 L85.8,126.4 L87.5,128.6 L89.4,130.6 L91.4,132.5 L93.6,134.2 L96.0,135.7 L98.5,137.0 L101.1,138.1 L103.7,138.9 L106.4,139.5 L109.2,139.9 L112.0,140.0 L114.8,139.9 L117.6,139.5 L120.3,138.9 L122.9,138.1 L125.5,137.0 L128.0,135.7 L130.4,134.2 L132.6,132.5 L134.6,130.6 L136.5,128.6 L138.2,126.4 L139.7,124.0 L141.0,121.5 L142.1,118.9" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142.1,118.9 L238,104" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M232,110 L241,101 L230,98 z" fill="var(--accent)"/>
+<path d="M156,54 L146,63 L157,66 z" fill="var(--accent)"/>
+<g transform="translate(112,108)"><rect x="-7" y="-11" width="14" height="22" rx="2" fill="#E8842A" stroke="var(--coast)" stroke-width="1"/></g>
+<text class="a" x="112" y="164" text-anchor="middle">ブイは左舷</text>
+<text x="112" y="181" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">反時計回り</text>
+<text x="244" y="38" text-anchor="end" style="font-size:10.5px;fill:var(--muted)">往路 230°</text>
+<text x="244" y="126" text-anchor="end" style="font-size:10.5px;fill:var(--muted)">復路 050°</text>
+</svg>
+      <p class="lede">北東から来てブイの<strong>北西側（岸側）</strong>を通り、西〜南を左回りで回って南東側から 050°T で戻る。岬とブイの間は<strong>約0.5Mしかない</strong>——全艇がここを通る。</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      <h3>コース短縮：回航しない＝右舷</h3>
+      <svg class="hooksvg" viewBox="0 0 250 195" role="img" aria-label="コース短縮時: ブイを右舷、運営艇を左舷に見て西向きにフィニッシュラインを切る図">
+<line x1="118" y1="62" x2="118" y2="140" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<g transform="translate(118,58)"><rect x="-7" y="-11" width="14" height="22" rx="2" fill="#E8842A" stroke="var(--coast)" stroke-width="1"/></g>
+<text class="w" x="134" y="52">ブイ＝右舷</text>
+<g transform="translate(118,146)">
+  <path d="M-16,0 L16,0 L11,11 L-11,11 z" fill="var(--surface)" stroke="var(--coast)" stroke-width="1.2"/>
+  <line x1="0" y1="0" x2="0" y2="-14" stroke="var(--coast)" stroke-width="1.4"/>
+  <rect x="0" y="-14" width="13" height="9" fill="#2B6CB0"/>
+</g>
+<text class="w" x="238" y="176" text-anchor="end">運営艇＝左舷（ポート端）</text>
+<line x1="228" y1="101" x2="46" y2="101" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M52,95 L40,101 L52,107 z" fill="var(--accent)"/>
+<text x="228" y="90" text-anchor="end" style="font-size:10.5px;fill:var(--muted)">西向きに切る</text>
+<text class="a" x="46" y="122">FINISH</text>
+</svg>
+      <p class="lede">運営艇は<strong>ブイの南側</strong>。ポート端＝運営艇（ブルー旗）、スターボード端＝マーク。<strong>西向きにラインを切る</strong>。</p>
+    </div>
+  </div>
+  <div class="note danger">
+    <span class="eyebrow">カードに書いて全員で共有する一行</span>
+    <b>「ブルー旗の運営艇がブイの南にいたら＝短縮。ブイは右舷。」</b><br>
+    短縮は微風時に可能性が高い。<b>風が落ちてきたら、回航前にブイ周辺を双眼鏡で確認すること。</b>疲れた頭で手を取り違えると失格です。
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">潮流戦略</p>
+  <h2>石廊崎は日本有数の潮流ポイント。12マイルでは潮が艇速の3割になる</h2>
+  <p class="lede">トランスサガミ（45M）が「潮の芯に居続ける」ゲームだったのに対し、石廊崎レースは<strong>「潮の勾配を使う」</strong>ゲームです。</p>
+  <div class="zones">
+    <div class="zone">
+      <div class="hd"><span class="z">1</span><h3>岬先で加速し、瀬が立つ</h3></div>
+      <div class="rng">石廊崎＝駿河湾側と相模灘側を分ける角</div>
+      <p>ブイは岬の南0.5M＝<strong>加速帯のど真ん中</strong>。三角波に突っ込むと軽排水量艇は止まる。</p>
+      <div class="call"><b>ラインを 0.2〜0.3M ずらすほうが速い</b>ことが多い。潮波は避けて通る。</div>
+    </div>
+    <div class="zone">
+      <div class="hd"><span class="z">2</span><h3>神子元島との水道に集中</h3></div>
+      <div class="rng">ブイの ESE 5.8M</div>
+      <p>コース外だが、石廊崎〜神子元島の水道が流れを絞る。<strong>ブイ周辺の流況の源</strong>。</p>
+      <div class="call">最後の1マイル（中木沖〜石廊崎）で一気に差が開く。<b>中木沖に達する前にレーンを決めておく。</b></div>
+    </div>
+    <div class="zone">
+      <div class="hd"><span class="z">3</span><h3>岬の風下に反流ができる</h3></div>
+      <div class="rng">逆潮のときの唯一の逃げ場</div>
+      <p>弓ヶ浜・逢ヶ浜など<strong>入り江の中は流れが緩む</strong>。ただし岩礁があるので離岸距離の下限を先に決める。</p>
+      <div class="call"><b>潮が逆なら岸、順なら沖。</b>横流れなら、落とされる側を先に潰す。</div>
+    </div>
+  </div>
+  <div class="note danger">
+    <span class="eyebrow">潮は実測する — 12マイルなので15分ごと</span>
+    <b>① 09:20〜09:35 ドリフトテスト</b> — セールダウン・中立で3分漂流、GPS の COG/SOG をそのまま読む。<mark>この値は翌日のトランスサガミでもそのまま使える。</mark><br>
+    <b>② レース中15分ごと</b>（トラサガの30分より短く）— 距離が短いぶん潮の変化を早く掴む必要がある。<br>
+    <b>③ 双眼鏡担当を1人置く</b> — 「岸寄りの艇群」と「沖寄りの艇群」の対地速度差は15分で目に見えます。<b>他艇が最良のセンサー。</b>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">補正ターゲット</p>
+  <h2>もらう側だが、貯金は1〜3分しかない</h2>
+  <p class="lede">CHAR CHAN が<strong>相手より何分遅くフィニッシュしても勝てるか</strong>（＋＝余裕／−＝先着が必要）。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>相手</th><th>艇種</th><th class="num">TCC</th><th class="num">2.0h</th><th class="num">2.5h</th><th class="num">3.0h</th></tr></thead>
+      <tbody>
+        <tr><td>KARASU</td><td>K36-SAMURAI</td><td class="num">1.177</td><td class="num">+12.9分</td><td class="num">+16.1分</td><td class="num">+19.3分</td></tr>
+        <tr><td>Lady Kanon</td><td>Swan 45</td><td class="num">1.160</td><td class="num">+11.0分</td><td class="num">+13.7分</td><td class="num">+16.4分</td></tr>
+        <tr><td>GOSHAWK</td><td>Swan 48</td><td class="num">1.154</td><td class="num">+10.3分</td><td class="num">+12.8分</td><td class="num">+15.4分</td></tr>
+        <tr><td>CENTURY FAST GP</td><td>GP 33 N/M</td><td class="num">1.127</td><td class="num">+7.2分</td><td class="num">+9.0分</td><td class="num">+10.8分</td></tr>
+        <tr><td>SONGOKU8</td><td>GP33 ACT MOD</td><td class="num">1.111</td><td class="num">+5.4分</td><td class="num">+6.8分</td><td class="num">+8.1分</td></tr>
+        <tr class="hi"><td>KOUFU</td><td>First 40</td><td class="num">1.084</td><td class="num">+2.4分</td><td class="num">+3.0分</td><td class="num">+3.6分</td></tr>
+        <tr class="hi"><td>ZETA</td><td>N/M 34 Custom</td><td class="num">1.081</td><td class="num">+2.0分</td><td class="num">+2.5分</td><td class="num">+3.0分</td></tr>
+        <tr class="hi"><td>Gaspard 3 ／ IRRESISTIBLE 6</td><td>J122 ／ NEO 350</td><td class="num">1.075</td><td class="num">+1.4分</td><td class="num">+1.7分</td><td class="num">+2.0分</td></tr>
+        <tr class="hi"><td>LIBERTY Ⅶ</td><td>First 40</td><td class="num">1.074</td><td class="num">+1.2分</td><td class="num">+1.6分</td><td class="num">+1.9分</td></tr>
+        <tr class="hi"><td>HARUKA 4</td><td>Italia 11.98</td><td class="num">1.072</td><td class="num">+1.0分</td><td class="num">+1.3分</td><td class="num">+1.5分</td></tr>
+        <tr><td><b>Constellation</b></td><td>IMX 40</td><td class="num">1.062</td><td class="num">−8秒</td><td class="num">−8秒</td><td class="num">−10秒</td></tr>
+        <tr><td>MORNING STAR ／ ASUNARO</td><td>First 40.7 ／ J/V 35</td><td class="num">1.059</td><td class="num">−30秒</td><td class="num">−34秒</td><td class="num">−41秒</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="zones">
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--accent)">1</span><h3>現実的ターゲットは6艇</h3></div>
+      <p>HARUKA 4 / LIBERTY Ⅶ / Gaspard 3 / IRRESISTIBLE 6 / ZETA / KOUFU。もらえるのは <strong>1.0〜3.0分だけ</strong>＝ほぼ艇対艇。<strong>この6艇を目視で捕まえて離されない。</strong></p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--accent)">2</span><h3>Constellation には 8秒</h3></div>
+      <p>MORNING STAR・ASUNARO には30〜40秒。<strong>完全なマッチレース。この3艇には必ず先着する</strong>という前提で組み立てる。</p></div>
+    <div class="zone"><div class="hd"><span class="z" style="color:var(--warn)">3</span><h3>上位レート勢は風速次第</h3></div>
+      <p>Swan 45/48・K36 に勝つには13〜16分もらう必要がある。<strong>微〜中風（〜10kt）なら大型艇は長さを活かせず、表彰台が現実的。</strong>強風なら復路のプレーニングで取り返す。</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">風のシナリオ</p>
+  <h2>10:00スタート・15:00リミットは、陸風から海風への切り替わりに丸ごと重なる</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>シナリオ</th><th>往路 230°</th><th>復路 050°</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td><b>南〜南西の海風</b><br>（最有力）</td><td>上り（海岸線ビート）</td><td>下り（A セール）</td><td>潮が逆なら岸、順なら沖。<b>復路の下りで大型艇に対して取り返す</b></td></tr>
+        <tr><td><b>朝の陸風（北〜北東）が残る</b></td><td>下り</td><td>上り</td><td><b>陸風が死んだら迷わず沖（南）へ。</b>新しい海風を先に掴む＝マーク方向でもある</td></tr>
+        <tr><td><b>微風 0〜5kt</b></td><td colspan="2">完全に潮のレース</td><td><b>コース短縮の可能性大。往路が全てだと思って走る</b></td></tr>
+        <tr><td><b>南西 14kt 超</b></td><td>タイトなビート＋短い波</td><td>プレーニング</td><td>大型艇が伸びる展開。石廊崎周りは海面が悪くなるので安全マージンを広く</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">共通の警戒：午後の雷雲（天城・南伊豆の山）／台風・熱帯低気圧のうねり／岩礁と定置網／<strong>熱中症 ── 翌日45マイルを走るので、この日に消耗しないことも戦略のうち</strong>。</p>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">スタートとペナルティー</p>
+  <h2>OCS は所要の5%。2.5時間なら7.5分で、貯金が全部消える</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>SI</th><th>内容</th><th class="num">加算</th><th>対策</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="num">11-2a</td><td><b>OCS に代わるタイムペナルティー</b></td><td class="num">所要の5%</td><td>2.5時間で <b>7.5分</b>。HARUKA 4〜KOUFU 全員分の貯金を合計しても足りない</td></tr>
+        <tr><td class="num">15-1</td><td>09:50 までに L 旗掲揚の運営艇<b>船尾付近を通過</b>し海上確認</td><td class="num">+1分</td><td>09:40 に済ませる</td></tr>
+        <tr><td class="num">1-5g</td><td>防水対策した電話2台＋充電器/予備バッテリー</td><td class="num">+1分</td><td>前夜に満充電。<b>翌日のトラサガでも必要</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="ck">
+    <li class="crit"><b>X旗は15分。15分を過ぎてスタートすると審問なしで DNS</b>（トラサガの30分より厳しい）</li>
+    <li class="crit">ライン：スターボード端＝運営艇（オレンジ旗・北西）／ポート端＝黄色ブイ（南東）。<b>南西へ切る</b></li>
+    <li>フィニッシュは<b>同じ黄色ブイ</b>と運営艇（ブルー旗・南東＝スターボード端）の間。北東へ切る</li>
+    <li>端の選択は「ラインの傾き」より<b>「往路でどちら側（岸／沖）へ行きたいか」</b>で決める ── 岸なら運営艇側、沖ならブイ側</li>
+    <li>VHF <b>72ch</b> を必ずワッチ（OCS のコール。聞こえなくても救済の根拠にならない）</li>
+    <li>抗議の意思はフィニッシュ時に運営艇へ。<b>抗議締切はレース終了1時間後</b>（トラサガは2時間）。救済要求は結果掲載後1時間以内</li>
+    <li>リタイア／スタートしない場合は<b>責任者本人</b>が直ちに下田レース本部 <span class="mono">046-887-0760</span> へ（伝言不可）</li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">当日タイムライン — 8月22日（土）</p>
+  <h2>意思決定のチェックポイント</h2>
+  <div class="tl">
+    <div class="row"><span class="t">07:00</span><span class="b">web ブリーフィング（zoom・任意）<em>SI 変更は 07:50 までに通告 — Facebook「Riviera Yacht Race」／LINE オープンチャット</em></span></div>
+    <div class="row"><span class="t">〜08:15</span><span class="b">乗員登録の変更期限<em>yachtrace@riviera.co.jp へメール送信のみ</em></span></div>
+    <div class="row"><span class="t">08:30</span><span class="b">出港<em>武ガ浜／柿崎桟橋</em></span></div>
+    <div class="row key"><span class="t">09:20-35</span><span class="b"><b>ドリフトテスト</b><em>COG ______° ／ SOG ______ kt ／ 順潮・逆潮 ── 翌日のトラサガ用にも必ず保存</em></span></div>
+    <div class="row crit"><span class="t">09:40</span><span class="b"><b>海上確認</b>（L 旗運営艇の船尾付近を通過）<em>09:50 必達</em></span></div>
+    <div class="row"><span class="t">09:45</span><span class="b">ラインの傾き確認／往路のレーン（岸・沖）決定<em>ドリフトテストの結果で決まる</em></span></div>
+    <div class="row key"><span class="t">10:00</span><span class="b"><b>スタート</b> — 安全側・クリアエア・フルスピード<em>予告 09:55（JSAF 連盟旗）</em></span></div>
+    <div class="row"><span class="t">15分毎</span><span class="b">set &amp; drift 記録／岸組と沖組の相対速度チェック<em>双眼鏡担当</em></span></div>
+    <div class="row crit"><span class="t">中木沖</span><span class="b">残り1M。<b>回航後のレーンを決定／短縮の有無をブイ周辺で確認</b><em>ここから先が石廊崎の潮流加速帯</em></span></div>
+    <div class="row key"><span class="t">ブイ</span><span class="b"><b>反時計回航＝左舷</b>（短縮時は<b>右舷</b>でライン通過）<em>岬とブイの間は約0.5M。混雑＋潮波＋岩礁</em></span></div>
+    <div class="row"><span class="t">復路</span><span class="b">潮の勾配で有利なレーンへ<em>下りなら A セールで大型艇を追う</em></span></div>
+    <div class="row"><span class="t">15:00</span><span class="b">タイムリミット</span></div>
+    <div class="row"><span class="t">17:00〜</span><span class="b">表彰式 兼 トランスサガミ前夜祭<em>伊豆漁業協同組合広場。翌朝08:30出港 ── 飲みすぎない</em></span></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">★ 翌日への引き継ぎ ★</p>
+  <h2>この日のログが、日曜のトランスサガミの武器になる</h2>
+  <p>石廊崎レースのスタート／フィニッシュ海面は、<strong>翌日のトランスサガミのスタート海面とほぼ同じ</strong>。つまりこの土曜は、トランスサガミ「区間A（下田沖の潮汐流）」の実地偵察そのものです。</p>
+  <div class="note">
+    <span class="eyebrow">持ち帰る数字</span>
+    <mark>8/22 の潮の反転時刻が分かれば、8/23 の下田沖の潮は約50分ずらすだけで予測できます。</mark>これは他艇がまず持っていない情報です。レース後、係留したらすぐ全員でログを整理してください。
+  </div>
+  <ul class="ck">
+    <li class="crit">09:20 のドリフトテスト値（COG / SOG / 時刻）</li>
+    <li class="crit"><b>潮の反転時刻</b>（流れが緩んで向きが変わった時刻）</li>
+    <li>下田沖での15分ごとの set &amp; drift（時刻・位置・流向・流速）</li>
+    <li>岸寄り／沖寄りの流速差 ── どのくらい離岸すると流れが変わるか</li>
+    <li>海風が入った時刻・方向・強さの推移／爪木崎方向（東側）の海面の様子</li>
+    <li class="crit"><b>OSR カテゴリー3 装備を戻す</b>（石廊崎はカテゴリー4）</li>
+    <li class="crit">電話・モバイルバッテリーを満充電（翌日 +1分ペナルティ対象）</li>
+    <li>プロッタに<b>トランスサガミの WP1〜WP3・MARK・FINISH</b>を投入し、<b>5.5M 距離アラーム</b>を設定</li>
+    <li>セールを乾かす／たたみ直す／飲料水・行動食を8〜12時間分に補充</li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">まとめ</p>
+  <h2>作戦で勝つのではなく、ミスをしないことで勝つ</h2>
+  <p>12マイルは短い。潮の勾配を測って岸か沖かを決め、<strong>石廊崎の最後の1マイルで落とさず、回航の手（左舷／短縮なら右舷）を絶対に間違えない。</strong>CHAR CHAN は IRC-A でもらう側ですが、現実的ターゲットからの貯金は<mark>1〜3分だけ</mark>。Constellation には8秒。<strong>この日は艇対艇のレースです。</strong></p>
+</section>
+
+<footer>
+  <p><b>翌日 8/23 のトランスサガミ：</b><a href="https://claude.ai/code/artifact/aa87071f-7b61-4b62-84f9-94cf2d405ba8">CHAR CHAN 相模灘横断プラン</a>（45.6M・IRC-B で立場が真逆になります）</p>
+  <p><b>当日データは各自で取得すること。</b>海上保安庁 潮流推算／第三管区 海象情報／海しる／気象庁 潮位表・海流。本セッションからは当日の気象・潮汐の実データにアクセスできなかったため、条件別の意思決定フレームとして構成しています。</p>
+  <p>根拠資料：NOR／SI／標準ペナルティーリスト／エントリーリスト（いずれも 2026-08-14 版）。石廊崎沖ブイのみ SI 記載の確定値で、他の座標は付属図からの読み取り概算です。大会公式 <a href="https://www.riviera.co.jp/service/marina/event/transsagami/">riviera.co.jp</a>／通告 Facebook「Riviera Yacht Race」／VHF 72ch／下田レース本部 046-887-0760。</p>
+</footer>
+
+</div>
