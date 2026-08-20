@@ -10,6 +10,9 @@
 | クラス | **IRC-A の 12/15艇＝もらう側** | **IRC-B の 1/21艇＝与える側** |
 | タイムリミット | 15:00（最低平均 2.39 kt） | 24:00（最低平均 3.26 kt） |
 
+回航は **8/21（金）04:30 逗子マリーナ発 → 下田 49.2 NM（214.5°T）**。
+この回航ラインは**日曜のトランスサガミ本番ラインのわずか2〜7M内側**を走るため、そのまま偵察になります。
+
 **2日で立場が真逆になります。**土曜は「艇対艇でミスをしない」レース、日曜は「一度も止まらない」レース。
 そして土曜の潮ログが、そのまま日曜の下田沖の武器になります。
 
@@ -19,6 +22,8 @@
 
 | ファイル | 内容 |
 |---------|------|
+| [docs/delivery-passage.md](docs/delivery-passage.md) | **8/21（金）04:30 出航の回航ブリーフ**（逗子→下田 49.2M） |
+| [docs/delivery-passage.html](docs/delivery-passage.html) | 同・艇上版<br>公開URL: https://claude.ai/code/artifact/3be437a7-04e6-4374-90ef-73e43d3e901b |
 | [docs/packing-list.md](docs/packing-list.md) | 2泊分の持ち物リスト（セーリング3日＋2泊） |
 | [docs/packing-list.html](docs/packing-list.html) | タップでチェックできる版<br>公開URL: https://claude.ai/code/artifact/17259851-5ca0-4695-9742-26c0be63edd2 |
 

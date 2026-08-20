@@ -1,0 +1,469 @@
+<title>逗子→下田 回航ブリーフ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#E9EEEF; --surface:#FFFFFF; --surface2:#F3F7F8;
+  --sea:#D3E0E6; --land:#E6DFC9; --coast:#98A6A6;
+  --ink:#10222A; --muted:#5C6E75; --rule:#C7D3D7;
+  --accent:#A6156C; --accent-soft:#F6E4F0;
+  --tide:#0B6E6B; --tide-soft:#DDEEED;
+  --warn:#AF1428; --warn-soft:#F9E3E5;
+  --shadow:0 1px 2px rgba(16,34,42,.06), 0 8px 24px -14px rgba(16,34,42,.28);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+}
+:root[data-theme="dark"]{
+  --bg:#080F14; --surface:#101A21; --surface2:#16232B;
+  --sea:#0A151C; --land:#20262E; --coast:#41505A;
+  --ink:#E2ECEF; --muted:#8DA2AA; --rule:#22333B;
+  --accent:#F473B4; --accent-soft:#33132A;
+  --tide:#3FCFC7; --tide-soft:#0E2A2C;
+  --warn:#FF8080; --warn-soft:#2E1418;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  font-size:16px; line-height:1.72; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.1rem,4vw,2.75rem) clamp(1rem,4vw,2rem) 5rem;
+  display:flex;flex-direction:column;gap:clamp(2rem,5vw,3.25rem)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--muted);line-height:1.4}
+
+/* masthead */
+.mast{display:flex;flex-direction:column;gap:1.1rem;
+  border-top:3px solid var(--ink);padding-top:1.1rem}
+.mast h1{margin:0;font-size:clamp(1.85rem,6.2vw,3rem);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.mast .sub{margin:0;color:var(--muted);font-size:.95rem}
+.boat{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.04em;
+  border:1px solid var(--rule);border-radius:2px;padding:.18rem .5rem;color:var(--muted);background:var(--surface)}
+.tag.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* instrument strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));
+  border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.cell{padding:.8rem .9rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cell:last-child{border-right:0}
+.cell .k{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.13em;font-size:.7rem;color:var(--muted)}
+.cell .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:1.32rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.cell .n{font-size:.76rem;color:var(--muted);line-height:1.4}
+.cell.alert .v{color:var(--warn)}
+
+section{display:flex;flex-direction:column;gap:1rem}
+h2{margin:0;font-size:clamp(1.28rem,3.6vw,1.7rem);line-height:1.3;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2 .no{font-family:"Barlow Condensed",sans-serif;color:var(--accent);margin-right:.5rem;font-weight:700}
+h3{margin:0;font-size:1.02rem;font-weight:700;line-height:1.45}
+p{margin:0;max-width:62ch}
+.lede{color:var(--muted);font-size:.97rem;max-width:62ch}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+strong{font-weight:700}
+mark{background:var(--accent-soft);color:var(--accent);padding:.05em .28em;border-radius:2px;font-weight:700}
+
+/* chart */
+figure{margin:0;border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden}
+.chart{display:block;width:100%;height:auto;background:var(--sea)}
+.chart .lbl{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.chart .lbl.key{fill:var(--accent);font-size:16px}
+.chart .lbl.tide{fill:var(--tide);font-size:14px}
+.chart .lbl.warn{fill:var(--warn);font-size:14px}
+.chart .lbl.land{fill:var(--muted);font-weight:500;stroke:var(--land)}
+.chart .lbl.muted{fill:var(--muted);font-weight:500;font-size:13px}
+figcaption{padding:.75rem .95rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);background:var(--surface2)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-bottom:.35rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:1.4rem;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+
+/* legs */
+.legs{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:3px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.leg{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.9rem;align-items:baseline;
+  padding:.85rem .95rem;border-bottom:1px solid var(--rule)}
+.leg:last-child{border-bottom:0;background:var(--surface2)}
+.leg .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;color:var(--accent);line-height:1}
+.leg .d{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.92rem;white-space:nowrap;color:var(--muted)}
+.leg .d b{color:var(--ink);font-weight:600}
+.leg .t{font-size:.94rem;line-height:1.55}
+.leg .t em{font-style:normal;color:var(--muted);display:block;font-size:.84rem}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.11em;font-size:.74rem;color:var(--muted);background:var(--surface2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{font-weight:700}
+
+/* zone cards */
+.zones{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.zone{border:1px solid var(--rule);border-radius:3px;background:var(--surface);
+  box-shadow:var(--shadow);padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.zone .hd{display:flex;align-items:baseline;gap:.55rem}
+.zone .z{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;color:var(--tide);line-height:1}
+.zone .rng{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+.zone p{font-size:.9rem;line-height:1.65}
+.zone .call{font-size:.86rem;background:var(--tide-soft);border-left:3px solid var(--tide);
+  padding:.55rem .7rem;border-radius:0 2px 2px 0;line-height:1.6}
+
+/* callouts */
+.note{border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--surface);
+  padding:.9rem 1rem;border-radius:0 3px 3px 0;font-size:.92rem;line-height:1.65;box-shadow:var(--shadow)}
+.note.danger{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.danger b{color:var(--warn)}
+.note .eyebrow{margin-bottom:.25rem;display:block}
+
+/* checklist */
+ul.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+ul.ck li{display:grid;grid-template-columns:1.1rem 1fr;gap:.65rem;font-size:.93rem;line-height:1.62}
+ul.ck li::before{content:"";width:1.05rem;height:1.05rem;margin-top:.34rem;
+  border:1.5px solid var(--muted);border-radius:2px}
+ul.ck li.crit::before{border-color:var(--warn);background:var(--warn-soft)}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;border-left:2px solid var(--rule);margin-left:.35rem}
+.tl .row{display:grid;grid-template-columns:5.1rem 1fr;gap:.9rem;padding:.55rem 0 .55rem 1rem;position:relative}
+.tl .row::before{content:"";position:absolute;left:-5px;top:1.05rem;width:8px;height:8px;
+  border-radius:50%;background:var(--rule)}
+.tl .row.key::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tl .row.crit::before{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.tl .t{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font-size:.88rem;font-weight:600;color:var(--muted);padding-top:.1rem}
+.tl .row.key .t,.tl .row.crit .t{color:var(--ink)}
+.tl .b{font-size:.93rem;line-height:1.6}
+.tl .b em{font-style:normal;display:block;color:var(--muted);font-size:.83rem}
+
+/* finish inset */
+.hook{display:grid;gap:1rem;grid-template-columns:minmax(0,15rem) 1fr;align-items:center}
+@media (max-width:34rem){.hook{grid-template-columns:1fr}}
+.hooksvg{width:100%;height:auto;background:var(--sea);border:1px solid var(--rule);border-radius:3px}
+.hooksvg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;fill:var(--ink)}
+.hooksvg text.a{fill:var(--accent)}
+.hooksvg text.w{fill:var(--warn)}
+
+footer{border-top:1px solid var(--rule);padding-top:1.1rem;color:var(--muted);font-size:.82rem;
+  display:flex;flex-direction:column;gap:.5rem}
+footer a{color:var(--accent)}
+a:focus-visible,li:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .mast,.strip,section{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
+  section:nth-of-type(1){animation-delay:.05s} section:nth-of-type(2){animation-delay:.08s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* packing */
+.prog{position:sticky;top:0;left:0;height:3px;background:var(--rule);z-index:20}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+.rst{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.04em;cursor:pointer;
+  border:1px solid var(--rule);border-radius:2px;padding:.2rem .55rem;color:var(--muted);background:var(--surface)}
+.rst:hover{color:var(--ink);border-color:var(--muted)}
+.rst:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk{border:1px solid var(--rule);border-radius:3px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.pk + .pk{margin-top:.9rem}
+.pk > .hd{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;
+  padding:.75rem .95rem;background:var(--surface2);border-bottom:1px solid var(--rule)}
+.pk > .hd h3{font-size:.99rem}
+.pk .cnt{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);white-space:nowrap}
+.pk.done > .hd{background:var(--accent-soft)}
+.pk.done .cnt{color:var(--accent);font-weight:600}
+.pk ul{list-style:none;margin:0;padding:.3rem .3rem .45rem}
+.pk label{display:grid;grid-template-columns:1.2rem 1fr;gap:.7rem;align-items:start;
+  padding:.5rem .65rem;border-radius:3px;cursor:pointer;font-size:.93rem;line-height:1.62}
+.pk label:hover{background:var(--surface2)}
+.pk input{appearance:none;-webkit-appearance:none;width:1.15rem;height:1.15rem;margin:.22rem 0 0;
+  border:1.6px solid var(--muted);border-radius:3px;background:var(--surface);
+  display:grid;place-content:center;cursor:pointer}
+.pk input:checked{background:var(--accent);border-color:var(--accent)}
+.pk input:checked::after{content:"";width:.6rem;height:.3rem;
+  border-left:2.2px solid var(--surface);border-bottom:2.2px solid var(--surface);
+  transform:rotate(-45deg) translateY(-1px)}
+.pk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk input:checked ~ span{color:var(--muted)}
+.pk input:checked ~ span b{font-weight:400}
+.pk label span em{font-style:normal;display:block;color:var(--muted);font-size:.83rem;margin-top:.1rem}
+</style>
+
+<div class="prog"><i id="pbar"></i></div>
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">回航ブリーフィング — 2026.08.21 FRI 04:30 出航</p>
+  <h1>逗子 → 下田<br>回航ブリーフ</h1>
+  <p class="sub">リビエラ逗子マリーナ → 下田・武ガ浜　49.2 NM</p>
+  <div class="boat">
+    <span class="tag">SAIL 6919</span>
+    <span class="tag">MAT 1070</span>
+    <span class="tag hot" id="total">0 / 0</span>
+    <button class="rst" id="reset" type="button">リセット</button>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="cell"><div class="k">航程</div><div class="v">49.2<span style="font-size:.68em"> NM</span></div><div class="n">45.3M＋3.9M</div></div>
+  <div class="cell"><div class="k">主針路</div><div class="v">214.5°</div><div class="n">爪木崎沖まで</div></div>
+  <div class="cell alert"><div class="k">出航</div><div class="v">04:30</div><div class="n">月なし・完全な闇</div></div>
+  <div class="cell"><div class="k">日の出</div><div class="v">05:05</div><div class="n">市民薄明始 04:39</div></div>
+  <div class="cell"><div class="k">6kt なら</div><div class="v">12:42</div><div class="n">下田着</div></div>
+</div>
+
+<section>
+  <p class="eyebrow">ルート</p>
+  <h2>直線は稲取に乗り上げる。爪木崎沖のWPを目標に</h2>
+  <div class="legs">
+    <div class="leg"><span class="z">1</span><span class="t">逗子マリーナ → 爪木崎沖（1.2M東）<em>相模湾を斜めに横断。伊豆東岸から2〜6M沖を保つ</em></span><span class="d"><b>45.3</b> NM ／ <b>214.5</b>°T</span></div>
+    <div class="leg"><span class="z">2</span><span class="t">爪木崎沖 → 下田港・武ガ浜<em>爪木崎は1M沖を回る（潮流・潮波）</em></span><span class="d"><b>3.9</b> NM ／ <b>268.5</b>°T</span></div>
+    <div class="leg"><span class="z">Σ</span><span class="t">合計</span><span class="d"><b>49.2</b> NM</span></div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 708 828" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ct3 cd3" class="chart">
+<title id="ct3">回航ルート図</title><desc id="cd3">リビエラ逗子マリーナから214.5度で45.3マイル走って爪木崎沖に出て、そこから西へ3.9マイルで下田港に入る回航ルート。日曜のトランスサガミ本番ラインは、この回航ラインのわずか2〜7マイル沖を通る。伊豆半島東岸には定置網帯があり、直線コースは稲取に乗り上げる。</desc>
+<defs>
+<marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--accent)"/></marker>
+<marker id="d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--tide)"/></marker>
+</defs>
+<rect width="708" height="828" fill="var(--sea)"/>
+<g stroke="var(--rule)" stroke-width="1" opacity=".5"><line x1="0" y1="738.0" x2="708" y2="738.0"/><line x1="0" y1="558.0" x2="708" y2="558.0"/><line x1="0" y1="378.0" x2="708" y2="378.0"/><line x1="0" y1="198.0" x2="708" y2="198.0"/><line x1="0" y1="18.0" x2="708" y2="18.0"/><line x1="59.0" y1="0" x2="59.0" y2="828"/><line x1="206.6" y1="0" x2="206.6" y2="828"/><line x1="354.1" y1="0" x2="354.1" y2="828"/><line x1="501.6" y1="0" x2="501.6" y2="828"/><line x1="649.2" y1="0" x2="649.2" y2="828"/></g>
+<polygon points="0.0,724.5 18.4,733.5 42.8,721.8 67.9,702.0 81.1,688.5 91.5,681.3 100.3,675.0 110.7,680.4 125.4,674.1 119.5,660.6 101.8,657.0 104.8,648.0 123.9,628.2 163.8,580.5 174.1,531.0 194.7,468.0 208.0,424.8 199.2,403.2 194.7,369.0 187.4,327.6 184.4,291.6 203.6,268.2 244.9,246.6 237.5,232.2 244.9,201.6 249.3,166.5 317.2,126.0 372.5,103.5 427.9,88.2 473.6,99.0 490.6,109.8 516.4,106.2 540.0,121.5 559.2,136.8 571.0,162.0 573.9,187.2 579.8,199.8 578.3,219.6 584.2,231.3 579.8,238.5 584.2,244.8 587.2,255.6 604.9,259.2 638.8,252.0 708.2,252.0 708.2,0.0 0.0,0.0" fill="var(--land)" stroke="var(--coast)" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="415.3,506.2 422.9,506.8 430.2,509.7 436.7,514.9 442.2,522.0 446.3,530.4 449.4,539.3 451.7,547.6 453.9,554.8 456.7,560.5 460.7,565.1 466.1,569.1 472.7,573.3 479.9,578.5 486.8,585.2 492.6,593.5 496.3,603.0 497.4,613.1 496.0,623.1 492.4,632.2 487.1,640.2 480.9,646.8 474.5,652.4 468.2,657.3 462.4,661.8 456.7,666.1 451.2,670.2 445.6,673.7 439.7,676.5 433.6,678.3 427.4,679.1 421.3,679.0 415.3,678.7 409.4,678.5 403.2,678.9 396.6,680.0 389.3,681.4 381.3,682.6 372.7,682.7 364.2,680.9 356.3,676.7 350.1,669.9 346.0,660.9 344.4,650.4 345.2,639.3 347.8,628.6 351.5,618.9 355.2,610.4 358.3,603.0 360.1,596.2 360.7,589.4 360.3,582.1 359.6,574.1 359.2,565.5 359.7,556.6 361.6,547.9 364.8,539.8 369.2,532.8 374.5,526.7 380.5,521.6 386.9,517.1 393.5,513.2 400.5,509.9 407.8,507.4 415.3,506.2" fill="var(--land)" stroke="var(--coast)" stroke-width="1.5"/>
+<circle cx="261.9" cy="340.5" r="4" fill="var(--land)" stroke="var(--coast)" stroke-width="1.2"/>
+<polyline points="119.7,648.0 138.9,628.2 178.7,580.5 189.1,531.0 209.7,468.0 223.0,424.8 211.2,391.5" fill="none" stroke="var(--warn)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/>
+<line x1="280.3" y1="558.0" x2="328.1" y2="510.3" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#d2)" opacity=".8"/>
+<line x1="376.2" y1="423.0" x2="424.0" y2="375.3" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#d2)" opacity=".8"/>
+<line x1="457.4" y1="306.0" x2="505.1" y2="258.3" stroke="var(--tide)" stroke-width="3" stroke-linecap="round" marker-end="url(#d2)" opacity=".8"/>
+<line x1="132.8" y1="673.5" x2="575.4" y2="228.0" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+<polyline points="535.8,113.2 151.2,673.5 92.2,675.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#d1)"/>
+<line x1="341.5" y1="396.0" x2="408.7" y2="396.0" stroke="var(--ink)" stroke-width="1.8" marker-start="url(#d1)" marker-end="url(#d1)" opacity=".55"/>
+<circle cx="535.8" cy="113.2" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="151.2" cy="673.5" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="92.2" cy="675.0" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+<text x="523.8" y="101.2" class="lbl key" text-anchor="end">逗子マリーナ 04:30</text>
+<text x="165.2" y="689.5" class="lbl key" text-anchor="start">爪木崎沖</text>
+<text x="80.2" y="679.0" class="lbl key" text-anchor="end">下田</text>
+<text x="376.2" y="387.0" class="lbl" text-anchor="middle">4.5 NM</text>
+<text x="473.4" y="307.0" class="lbl muted" text-anchor="start">日曜の本番ライン</text>
+<text x="161.7" y="504.0" class="lbl warn" text-anchor="end">定置網帯</text>
+<text x="155.8" y="576.5" class="lbl land" text-anchor="end">稲取</text>
+<text x="604.1" y="276.5" class="lbl warn" text-anchor="start">城ヶ島沖＝本船</text>
+<text x="354.1" y="452.0" class="lbl tide" text-anchor="middle">北東流＝向かい潮</text>
+<text x="415.3" y="607.0" class="lbl land" text-anchor="middle">伊豆大島</text>
+<text x="354.1" y="153.0" class="lbl land" text-anchor="middle">相模湾</text>
+<text x="73.8" y="468.0" class="lbl land" text-anchor="middle">伊豆半島</text>
+<g transform="translate(42,52)" opacity=".75"><path d="M0,-26 L7,10 L0,3 L-7,10 z" fill="var(--muted)"/><text x="0" y="28" text-anchor="middle" class="lbl muted" style="font-size:13px">N</text></g>
+<g opacity=".8"><line x1="518.2" y1="786.0" x2="668.2" y2="786.0" stroke="var(--muted)" stroke-width="3"/><line x1="518.2" y1="780.0" x2="518.2" y2="792.0" stroke="var(--muted)" stroke-width="3"/><line x1="668.2" y1="780.0" x2="668.2" y2="792.0" stroke="var(--muted)" stroke-width="3"/><text x="593.2" y="774.0" text-anchor="middle" class="lbl muted" style="font-size:13px">10 NM</text></g>
+</svg>
+    <figcaption>
+      <div class="legend">
+        <span><i class="sw" style="border-color:var(--accent)"></i>回航ルート</span>
+        <span><i class="sw" style="border-color:var(--muted);border-top-style:dashed"></i>日曜の本番ライン</span>
+        <span><i class="sw" style="border-color:var(--tide)"></i>北東流（回航では向かい潮）</span>
+        <span><i class="sw" style="border-color:var(--warn)"></i>定置網帯</span>
+      </div>
+      座標は概算。海図で確認のこと。<strong>直線 218°T（47.7M）は稲取に乗り上げます</strong> — 稲取の経度における直線緯度は 34°46.2'N、実際の岸は 34°46.5'N ＝ 0.3M 陸側。
+    </figcaption>
+  </figure>
+
+  <div class="note danger">
+    <span class="eyebrow">ルート上の3つの警戒</span>
+    <b>城ヶ島沖は本船航路。</b>浦賀水道に出入りする大型船が回ってきます。針路も速度も変えられないと思って、こちらが早めに避けること。<br>
+    <b>伊豆東岸（川奈〜富戸〜八幡野〜稲取〜今井浜〜白浜）は定置網が非常に多い。</b>岸から1M以内に入らない。標識灯は当てになりません。<br>
+    <b>爪木崎は潮流が速く潮波が立つ。1M沖を回る。</b>翌々日のトランスサガミでも通る場所です — 明日のうちに潮の効き方を体感しておく価値があります。
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">出航</p>
+  <h2>最初の35分は月明かりゼロの完全な夜間航行</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>8/21 逗子</th><th class="num">時刻</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>航海薄明始</td><td class="num">03:34</td><td>まだ真っ暗</td></tr>
+        <tr class="hi"><td><b>出航</b></td><td class="num">04:30</td><td><b>市民薄明にも入っていない</b></td></tr>
+        <tr><td>市民薄明始</td><td class="num">04:39</td><td>ようやく水平線が見え始める</td></tr>
+        <tr><td>日の出</td><td class="num">05:05</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">月齢 8.1（上弦は 8/20）で、<strong>04:30 の時点で月はすでに没しています。月明かりはゼロ。</strong></p>
+
+  <div class="pk">
+    <div class="hd"><h3>離岸前チェック（暗いうちにやること）</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span><b>航海灯を岸壁で点灯し、誰かが陸から全灯を目視確認</b><em>離岸してからでは確認できません</em></span></label></li>
+      <li><label><input type="checkbox"><span>全員ライフジャケット着用。<b>暗いうちはハーネス＋テザーも</b></span></label></li>
+      <li><label><input type="checkbox"><span>ヘッドランプは<b>赤色モード</b> — 白色は自分と他の乗員の夜目を殺します</span></label></li>
+      <li><label><input type="checkbox"><span><b>離岸前に MOB 手順を声に出して確認</b><em>「暗い＋眠い」が事故率の一番高い組み合わせ</em></span></label></li>
+      <li><label><input type="checkbox"><span>小坪の出入口は狭く、<b>早朝は漁船が出ていく時間帯</b>。港口では徐行・見張り増員</span></label></li>
+      <li><label><input type="checkbox"><span>AIS 送受信 ON ／ VHF <b>16ch</b> ワッチ開始</span></label></li>
+    </ul>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>前夜のうちに（03:30 起床では間に合わない項目）</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>エンジンオイル・冷却水・ベルト・ビルジ</span></label></li>
+      <li><label><input type="checkbox"><span><b>燃料満タン</b> — 回航49M＋土曜12M＋日曜46M。<b>日曜のゴールは小網代なので、燃料は下田で確保</b></span></label></li>
+      <li><label><input type="checkbox"><span>バッテリー電圧／航海灯 全灯テスト</span></label></li>
+      <li><label><input type="checkbox"><span>アンカーとロードの取り出しやすさ（<b>武ガ浜は槍づけ＝要アンカリング</b>）</span></label></li>
+      <li><label><input type="checkbox"><span>フェンダー多め・係留ロープ長め（<b>後着艇が横抱きしてくる前提</b>）</span></label></li>
+      <li><label><input type="checkbox"><span>下田着の予定時刻をマリーナと家族に伝える（航海計画の共有）</span></label></li>
+      <li><label><input type="checkbox"><span><b>気象・波浪・台風情報の最終確認</b></span></label></li>
+      <li><label><input type="checkbox"><span>全員の携帯を満充電、モバイルバッテリーも</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">行程管理</p>
+  <h2>到着予想と、早出が正解である理由</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>平均SOG</th><th class="num">所要</th><th class="num">下田着</th></tr></thead>
+      <tbody>
+        <tr><td class="num">7.0 kt</td><td class="num">7h02m</td><td class="num">11:32</td></tr>
+        <tr class="hi"><td class="num">6.0 kt</td><td class="num">8h12m</td><td class="num">12:42</td></tr>
+        <tr><td class="num">5.0 kt</td><td class="num">9h51m</td><td class="num">14:21</td></tr>
+        <tr><td class="num">4.5 kt</td><td class="num">10h57m</td><td class="num">15:27</td></tr>
+        <tr><td class="num">4.0 kt</td><td class="num">12h19m</td><td class="num">16:49</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="zones">
+    <div class="zone"><div class="hd"><span class="z">1</span><h3>武ガ浜は先着順</h3></div>
+      <p>予約不要・20艇前後。<strong>昼過ぎ到着なら、いい場所を取ったうえで係留・整備・買い出しに余裕が生まれます。</strong></p></div>
+    <div class="zone"><div class="hd"><span class="z">2</span><h3>南西の海風は向かい風</h3></div>
+      <p>夏の典型は「早朝無風 → 昼前から南西の海風」。<strong>214°T に対して南西風はほぼ真向かい。海風が上がる前に距離を稼ぐ。</strong></p></div>
+    <div class="zone"><div class="hd"><span class="z">3</span><h3>岸寄りが速い</h3></div>
+      <p>北東流に逆らう回航では、<strong>岸寄り（伊豆東岸沿い）ほど逆潮が弱い</strong>。自然な回航ルートがそのまま速いルートです。沖に膨らむ理由はありません。</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">★ 最重要 ★</p>
+  <h2>この回航は、日曜のコースのすぐ内側を走る</h2>
+  <p class="lede">針路差はわずか 10.4°（回航 214.5°T ／ トランスサガミ横断レグの逆 224.8°T）。<strong>中央付近でも 4.5 NM しか離れていません。</strong></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>緯度</th><th class="num">回航ライン</th><th class="num">日曜の本番ライン</th><th class="num">離れ</th></tr></thead>
+      <tbody>
+        <tr><td>35°06'N</td><td class="num">139.383°E</td><td class="num">139.520°E</td><td class="num">6.7 NM 沖</td></tr>
+        <tr class="hi"><td>34°59'N</td><td class="num">139.283°E</td><td class="num">139.374°E</td><td class="num">4.5 NM 沖</td></tr>
+        <tr><td>34°51'N</td><td class="num">139.175°E</td><td class="num">139.216°E</td><td class="num">2.0 NM 沖</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pk">
+    <div class="hd"><h3>30分ごとに記録する</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>時刻・緯度経度<em>位置と紐づかない数字は使えません</em></span></label></li>
+      <li><label><input type="checkbox"><span><b>COG / SOG</b>（GPS）と <b>HDG / STW</b>（コンパス・ログ）<em>この差が実際の潮。回航は逆流なので SOG − STW はマイナスに出るはず</em></span></label></li>
+      <li><label><input type="checkbox"><span>風向・風速<em>海風がいつ・どこから入ったか</em></span></label></li>
+      <li><label><input type="checkbox"><span><b>水温</b><em>急に上がったら黒潮系暖水（分枝流）の縁</em></span></label></li>
+      <li><label><input type="checkbox"><span><b>潮が変わった時刻</b><em>日曜の予測の基準。約50分/日ずれます</em></span></label></li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="eyebrow">読み方</span>
+    <b>回航中に食われた分が、日曜にもらえる分です。</b>横断中ずっと SOG−STW ＝ −1.5kt なら、日曜は同じ海域で <mark>+1.5kt の追い潮</mark>が期待できます。<br>
+    さらに、<b>本番ラインは回航ラインより沖（東）</b>を通ります。黒潮分枝流の芯は大島寄り＝南東側にあるので、<b>実測よりも本番のほうが北東流は強いと考えてよい</b>。「回航では流れを感じなかった」場合でも、本番で沖に出れば効く可能性があります。
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">体調管理</p>
+  <h2>明日の疲労が土曜のレースに出る</h2>
+  <p>8〜10時間の航海です。<strong>必ず当直（watch）を組む</strong> — 全員が起きている必要はありません。04:30 出航なら 03:30 起床、前夜は早寝。8月の日中は日除けと水分を切らさないこと。</p>
+  <p class="lede"><strong>翌朝は石廊崎レース（09:55 予告）。</strong>到着後に消耗していると土曜に響きます。<mark>「速く着く」より「元気に着く」が優先。</mark></p>
+</section>
+
+<hr class="rule">
+
+<section>
+  <p class="eyebrow">到着後（金曜午後）</p>
+  <h2>下田に着いてからやること</h2>
+  <div class="pk">
+    <div class="hd"><h3>係留したら</h3><span class="cnt"></span></div>
+    <ul>
+      <li><label><input type="checkbox"><span>係留（槍づけならアンカーの効きを確認。後着艇の横抱きに備える）</span></label></li>
+      <li><label><input type="checkbox"><span><b>潮ログを全員で整理</b><em>これが土日の武器になります</em></span></label></li>
+      <li><label><input type="checkbox"><span>セール確認・翌日のレース準備</span></label></li>
+      <li><label><input type="checkbox"><span><b>OSR カテゴリー4（土曜）／カテゴリー3（日曜）の装備確認</b></span></label></li>
+      <li><label><input type="checkbox"><span>電話・モバイルバッテリー再充電（標準ペナルティー +1分 の対象）</span></label></li>
+      <li><label><input type="checkbox"><span><b>給油の可否を確認</b>（下田ボートサービス 0558-22-3823 ／ レース本部 046-887-0760）<em>日曜のゴールは小網代。燃料は下田で確保</em></span></label></li>
+      <li><label><input type="checkbox"><span>買い出し（飲料・行動食）／水（武ガ浜に仮設水道あり）</span></label></li>
+      <li><label><input type="checkbox"><span>ゴミは<b>4分別</b>（ペットボトル／缶／びん／燃えるゴミ）</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><b>関連：</b><a href="https://claude.ai/code/artifact/17259851-5ca0-4695-9742-26c0be63edd2">持ち物リスト</a> ／ <a href="https://claude.ai/code/artifact/9e255935-125c-4153-822a-52ee55939289">石廊崎往復プラン（8/22）</a> ／ <a href="https://claude.ai/code/artifact/aa87071f-7b61-4b62-84f9-94cf2d405ba8">相模灘横断プラン（8/23）</a></p>
+  <p><b>明日の気象・海象の実データはこのセッションからは取得できていません（ネットワーク制限）。出航前に必ず自分で確認してください。</b>8月下旬なので、特に台風・熱帯低気圧のうねりと当日の波浪予報を。座標・距離は概算で、海図での確認が前提です。チェック状態はこの端末に保存されます。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.pk input[type=checkbox]'));
+  var KEY = 'charchan-delivery-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  boxes.forEach(function(b, i){ if (saved[i]) b.checked = true; });
+  function refresh(){
+    document.querySelectorAll('.pk').forEach(function(card){
+      var all = card.querySelectorAll('input[type=checkbox]');
+      var on = card.querySelectorAll('input[type=checkbox]:checked');
+      var cnt = card.querySelector('.cnt');
+      if (cnt) cnt.textContent = on.length + ' / ' + all.length;
+      card.classList.toggle('done', all.length > 0 && on.length === all.length);
+    });
+    var on = boxes.filter(function(b){ return b.checked; }).length;
+    var t = document.getElementById('total');
+    if (t) t.textContent = on + ' / ' + boxes.length;
+    var bar = document.getElementById('pbar');
+    if (bar) bar.style.width = (boxes.length ? (on / boxes.length * 100) : 0) + '%';
+  }
+  function save(){
+    var o = {};
+    boxes.forEach(function(b, i){ if (b.checked) o[i] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', function(){ refresh(); save(); }); });
+  var r = document.getElementById('reset');
+  if (r) r.addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); refresh(); save(); });
+  refresh();
+})();
+</script>
